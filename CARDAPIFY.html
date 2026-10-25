@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CARDAPIFY – Cardápio digital com QR code para restaurantes</title>
+<meta name="description" content="Sites de cardápio digital com QR code para restaurantes. Sem app, sem toque, fácil de atualizar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10342A;--ink2:#0A241C;--tomato:#C73B28;--mustard:#F2BE3B;--paper:#F4F7F2;--card:#fff;--text:#14241E;--muted:#4F5F58;--line:#D5DDD6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0E1B16;--card:#15271F;--text:#E8EFEA;--muted:#9FB1A8;--line:#25382F;--tomato:#FF7A66;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0E1B16;--card:#15271F;--text:#E8EFEA;--muted:#9FB1A8;--line:#25382F;--tomato:#FF7A66;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth;background:var(--paper)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:400 1.0625rem/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink2);z-index:10}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:700 1rem Figtree,sans-serif}
+.btn-y{background:var(--mustard);color:var(--ink2)}
+.btn-y:hover{background:#ffd25e}
+.btn-o{border-color:#ffffff66;color:#fff}
+.btn-o:hover{border-color:#fff}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--ink2);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:800 1.4rem "Bricolage Grotesque",sans-serif;letter-spacing:.02em;text-decoration:none}
+.logo b{color:var(--mustard)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+nav .btn{padding:9px 16px;font-size:.9rem;opacity:1}
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:64px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.2vw,3.8rem);font-weight:800}
+.hero p.lead{font-size:1.2rem;max-width:34em;color:#d6e4dc;margin:20px 0 28px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero small{display:block;margin-top:18px;color:#a9c0b4}
+.stage{position:relative;justify-self:center;padding:0 0 0 44px}
+.phone{width:306px;background:#fff;color:#14241E;border:9px solid var(--ink2);border-radius:38px;box-shadow:0 30px 60px #0007;overflow:hidden}
+.ph-top{background:#fff6e0;padding:18px 16px 12px;border-bottom:1px solid #eadfc2}
+.ph-top h3{font-size:1.15rem}
+.ph-top span{font-size:.78rem;color:#6b5f3a}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:#fff6e0}
+.tabs button{flex:1;border:2px solid #14241E;background:transparent;border-radius:999px;padding:7px 2px;font:700 .78rem Figtree,sans-serif;color:#14241E;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#14241E;color:#fff}
+.items{list-style:none;margin:0;padding:6px 16px;min-height:262px}
+.items li{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed #d9d2bd;animation:in .28s ease both}
+.items li:last-child{border:0}
+.items strong{display:block;font-size:.93rem;line-height:1.25}
+.items em{font-style:normal;font-size:.76rem;color:#5b6a63;line-height:1.3;display:block;margin-top:2px}
+.items .p{font-weight:700;color:#B2331F;white-space:nowrap;font-size:.93rem}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.ph-foot{display:block;margin:6px 14px 14px;background:#1FA855;color:#fff;text-align:center;padding:10px;border-radius:12px;font-weight:700;font-size:.88rem;text-decoration:none}
+.qr{position:absolute;left:0;bottom:36px;width:116px;background:#fff;color:#14241E;border-radius:14px;padding:10px;text-align:center;box-shadow:0 14px 30px #0006;transform:rotate(-5deg)}
+.qr svg{width:100%;display:block}
+.qr span{display:block;font-size:.7rem;font-weight:700;line-height:1.2;margin-top:6px}
+/* sections */
+.sec{padding:72px 0}
+.sec h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:12px}
+.sub{color:var(--muted);max-width:40em;margin:0 0 36px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.cols h3{font-size:1.4rem;padding-bottom:12px;border-bottom:3px solid var(--mustard)}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{padding:13px 0;border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s;border-top:1px solid var(--line)}
+.steps div{padding:28px 28px 8px 0;counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--mustard);font:800 1.1rem "Bricolage Grotesque",sans-serif;margin-bottom:14px}
+.steps h3{font-size:1.25rem;margin-bottom:6px}
+.steps p{margin:0;color:var(--muted)}
+.band{background:var(--ink);color:#fff}
+.band .sub{color:#b9cdc2}
+.plans{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:20px;align-items:stretch}
+.plan{background:var(--card);color:var(--text);border-radius:20px;padding:28px}
+.plan.hot{background:var(--mustard);color:var(--ink2);transform:translateY(-14px);box-shadow:0 20px 40px #0005}
+.plan h3{font-size:1.4rem}
+.price{font:800 2.3rem "Bricolage Grotesque",sans-serif;margin:10px 0 2px;letter-spacing:-.03em}
+.price small{font:500 .9rem Figtree,sans-serif;letter-spacing:0}
+.plan ul{margin:16px 0 22px;padding-left:20px}
+.plan li{margin:6px 0}
+.plan .btn{display:block;text-align:center;background:var(--ink);color:#fff}
+.plan.hot .btn{background:var(--ink2)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{border-radius:16px;padding:22px 18px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.tile h3{font-size:1.35rem}
+.tile span{font-size:.85rem;opacity:.9}
+.t1{background:#B2331F}.t2{background:#3B2A20}.t3{background:#1F4E79}.t4{background:#8A5A12}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;cursor:pointer;font-size:1.08rem}
+details p{margin:10px 0 0;color:var(--muted);max-width:44em}
+.faq{max-width:760px}
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:48px}
+.contact form{display:grid;gap:12px}
+label{font-weight:700;font-size:.92rem;display:grid;gap:4px}
+input{font:inherit;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--text)}
+.hrs p{margin:0 0 14px}
+.hrs b{display:block}
+footer{background:var(--ink2);color:#9fb7aa;padding:28px 0;font-size:.92rem}
+footer b{color:#fff}
+@media (max-width:900px){
+ .hero .wrap,.contact{grid-template-columns:1fr}
+ .cols,.steps,.plans{grid-template-columns:1fr}
+ .gal{grid-template-columns:repeat(2,1fr)}
+ .plan.hot{transform:none}
+ nav a:not(.btn){display:none}
+ .hero{padding-top:44px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#topo">CARDA<b>PIFY</b></a>
+  <nav aria-label="Principal">
+   <a href="#demo">Demo</a><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a>
+   <a class="btn btn-y" href="#contato">Fale comigo</a>
+  </nav>
+ </div>
+</header>
+
+<main id="topo">
+<section class="hero" id="demo">
+ <div class="wrap">
+  <div>
+   <h1>Seu cardápio no celular do cliente, a um QR code de distância.</h1>
+   <p class="lead">Eu crio o site de cardápio do seu restaurante. O cliente aponta a câmera, escolhe e pede. Sem app, sem cardápio de papel, sem encostar em nada.</p>
+   <div class="ctas">
+    <a class="btn btn-y" href="#contato">Quero o cardápio do meu restaurante</a>
+    <a class="btn btn-o" href="#planos">Ver planos</a>
+   </div>
+   <small>Teste o cardápio ao lado: é assim que seu cliente vai ver.</small>
+  </div>
+  <div class="stage">
+   <div class="qr" aria-hidden="true"><svg id="qr" viewBox="0 0 17 17" fill="currentColor"></svg><span>Aponte a câmera e veja o cardápio</span></div>
+   <div class="phone" role="group" aria-label="Exemplo de cardápio digital">
+    <div class="ph-top"><h3>Cantina Bella Massa</h3><span>Exemplo ilustrativo</span></div>
+    <div class="tabs" role="tablist" aria-label="Categorias do cardápio">
+     <button role="tab" aria-selected="true" data-k="comidas">Comidas</button>
+     <button role="tab" aria-selected="false" data-k="bebidas">Bebidas</button>
+     <button role="tab" aria-selected="false" data-k="sobremesas">Sobremesas</button>
+    </div>
+    <ul class="items" id="items"></ul>
+    <a class="ph-foot" href="#contato">Pedir pelo WhatsApp</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <h2>Bom para quem come, para quem manda e para quem serve</h2>
+  <p class="sub">Um cardápio digital resolve três problemas do dia a dia do restaurante.</p>
+  <div class="cols">
+   <div><h3>Para o cliente</h3><ul><li>Abre direto pela câmera do celular</li><li>Vê prato, descrição e preço na hora</li><li>Não baixa app nem faz cadastro</li></ul></div>
+   <div><h3>Para o dono</h3><ul><li>Troca preço e prato em minutos</li><li>Tira do ar o que acabou</li><li>Para de reimprimir cardápio de papel</li></ul></div>
+   <div><h3>Para a equipe</h3><ul><li>Menos cardápios para higienizar</li><li>Menos perguntas repetidas sobre ingredientes</li><li>Pedido chega organizado no WhatsApp</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="como" style="padding-top:0">
+ <div class="wrap">
+  <h2>Como funciona</h2>
+  <p class="sub">Você não precisa entender de site. Eu cuido de tudo.</p>
+  <div class="steps">
+   <div><h3>Você me envia o cardápio</h3><p>Pode ser foto, PDF ou até uma mensagem de WhatsApp com os pratos e preços.</p></div>
+   <div><h3>Eu monto o site</h3><p>Com o nome, as cores e as seções do seu restaurante: comidas, bebidas, sobremesas e o que mais você vender.</p></div>
+   <div><h3>Você recebe o QR code</h3><p>Imprima e coloque nas mesas, no balcão e na vitrine. Quando o preço mudar, é só me avisar.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec band" id="planos">
+ <div class="wrap">
+  <h2>Planos</h2>
+  <p class="sub">Valores de exemplo. Ajuste conforme o tamanho do seu restaurante.</p>
+  <div class="plans">
+   <div class="plan"><h3>Essencial</h3><div class="price">R$ 197 <small>pagamento único</small></div>
+    <ul><li>Cardápio em uma página</li><li>QR code pronto para imprimir</li><li>Até 40 itens</li></ul>
+    <a class="btn" href="#contato">Quero o Essencial</a></div>
+   <div class="plan hot"><h3>Completo</h3><div class="price">R$ 257 <small>+ R$ 29/mês</small></div>
+    <ul><li>Tudo do Essencial</li><li>Seções: comidas, bebidas, sobremesas e catering</li><li>Botão de pedido no WhatsApp</li><li>Domínio próprio</li><li>Atualizações de preço sem limite</li></ul>
+    <a class="btn" href="#contato">Quero o Completo</a></div>
+   <div class="plan"><h3>Rede</h3><div class="price">Sob consulta</div>
+    <ul><li>Várias unidades</li><li>Um cardápio por filial</li><li>Identidade visual da marca</li></ul>
+    <a class="btn" href="#contato">Pedir orçamento</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <h2>Cardápios para todo tipo de restaurante</h2>
+  <p class="sub">Exemplos ilustrativos de como cada negócio ganha uma identidade própria.</p>
+  <div class="gal">
+   <div class="tile t1"><h3>Cantina Bella Massa</h3><span>Pizzaria e massas</span></div>
+   <div class="tile t2"><h3>Brasa &amp; Cia</h3><span>Churrascaria</span></div>
+   <div class="tile t3"><h3>Sakura Express</h3><span>Culinária japonesa</span></div>
+   <div class="tile t4"><h3>Pão Quente</h3><span>Padaria e café</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0">
+ <div class="wrap faq">
+  <h2>Dúvidas comuns</h2>
+  <details><summary>Preciso ter um site ou domínio?</summary><p>Não. Eu publico o cardápio e, no plano Completo, também registro um endereço próprio para o seu restaurante.</p></details>
+  <details><summary>Como eu atualizo preços e pratos?</summary><p>Você me manda a mudança por WhatsApp e eu atualizo o site. O QR code continua o mesmo, então nada precisa ser reimpresso.</p></details>
+  <details><summary>O cliente precisa baixar algum app?</summary><p>Não. O cardápio abre no navegador do celular assim que a câmera lê o QR code.</p></details>
+  <details><summary>Dá para receber pedidos?</summary><p>Sim. O botão de pedido abre uma conversa no WhatsApp do restaurante com o prato escolhido.</p></details>
+ </div>
+</section>
+
+<section class="sec band" id="contato">
+ <div class="wrap contact">
+  <div>
+   <h2>Vamos colocar o seu cardápio no ar?</h2>
+   <p class="sub">Preencha e eu respondo pelo WhatsApp.</p>
+   <form id="f" onsubmit="return false">
+    <label>Seu nome<input id="n" autocomplete="name" placeholder="Ex.: Marina"></label>
+    <label>Nome do restaurante<input id="r" placeholder="Ex.: Cantina Bella Massa"></label>
+    <label>Cidade<input id="c" autocomplete="address-level2" placeholder="Ex.: São Paulo"></label>
+    <a id="wa" class="btn btn-y" target="_blank" rel="noopener" href="https://wa.me/5511988869469">Enviar pelo WhatsApp</a>
+   </form>
+  </div>
+  <div class="hrs">
+   <h3 style="font-size:1.6rem;margin-bottom:16px">Horário de atendimento</h3>
+   <p><b>Segunda a sexta</b>9h às 18h</p>
+   <p><b>Sábado</b>9h às 13h</p>
+   <p style="color:#b9cdc2">Mande mensagem a qualquer hora. Se eu tiver disponivel eu respondo na hora.</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><b>CARDAPIFY</b> &copy; <span id="y"></span>. Cardápios digitais para restaurantes.</div></footer>
+
+<script>
+(function(){
+ var M={
+  comidas:[["Pizza Margherita","Tomate, muçarela e manjericão","49,90"],["Fettuccine ao pesto","Massa fresca e molho da casa","42,00"],["Lasanha da casa","Molho bolonhesa e queijos","38,50"],["Salada caprese","Tomate, muçarela de búfala e azeite","29,00"]],
+  bebidas:[["Suco de laranja","Natural, 400 ml","12,00"],["Limonada suíça","Com leite condensado","13,50"],["Refrigerante lata","350 ml","7,00"],["Cerveja long neck","Gelada","14,00"]],
+  sobremesas:[["Petit gâteau","Com sorvete de creme","24,00"],["Tiramisù","Receita da casa","22,00"],["Pudim de leite","Com calda de caramelo","16,00"]]
+ };
+ var ul=document.getElementById("items"),tabs=document.querySelectorAll(".tabs button");
+ function show(k){
+  ul.innerHTML="";
+  M[k].forEach(function(i,n){
+   var li=document.createElement("li");li.style.animationDelay=(n*50)+"ms";
+   var d=document.createElement("div"),s=document.createElement("strong"),e=document.createElement("em"),p=document.createElement("span");
+   s.textContent=i[0];e.textContent=i[1];p.className="p";p.textContent="R$ "+i[2];
+   d.appendChild(s);d.appendChild(e);li.appendChild(d);li.appendChild(p);ul.appendChild(li);
+  });
+  tabs.forEach(function(b){b.setAttribute("aria-selected",b.dataset.k===k)});
+ }
+ tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.k)})});
+ show("comidas");
+ // QR decorativo
+ var q=document.getElementById("qr"),N=17,h="",s=7;
+ function fin(x,y){h+='<rect x="'+x+'" y="'+y+'" width="5" height="5"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="3" height="3" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="1" height="1"/>'}
+ fin(0,0);fin(12,0);fin(0,12);
+ for(var y=0;y<N;y++)for(var x=0;x<N;x++){
+  if((x<7&&y<7)||(x>9&&y<7)||(x<7&&y>9))continue;
+  s=(s*1103515245+12345)&0x7fffffff;
+  if((s>>8)%100<48)h+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';
+ }
+ q.innerHTML=h;
+ // WhatsApp
+ var NUM="5511988869469",wa=document.getElementById("wa"),f=["n","r","c"].map(function(i){return document.getElementById(i)});
+ function upd(){
+  var t="Olá! Sou "+(f[0].value||"...")+", do restaurante "+(f[1].value||"...")+(f[2].value?" ("+f[2].value+")":"")+". Quero saber mais sobre o CARDAPIFY.";
+  wa.href="https://wa.me/"+NUM+"?text="+encodeURIComponent(t);
+ }
+ f.forEach(function(i){i.addEventListener("input",upd)});upd();
+ document.getElementById("y").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
