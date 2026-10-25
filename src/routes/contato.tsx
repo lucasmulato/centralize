@@ -55,7 +55,7 @@ function ContatoPage() {
               <p>Segunda a sexta, 9h às 18h</p>
               <p>Sábado, 9h às 13h</p>
               <h3>Como funciona a resposta</h3>
-              <p>Mande mensagem a qualquer hora. Se eu estiver disponível, respondo na hora. Fora do horário, retorno no próximo expediente.</p>
+              <p>Mande mensagem a qualquer hora. Se eu estiver disponível, respondo na hora.</p>
             </div>
           </section>
           <section className="panel panel-dark">
