@@ -97,7 +97,27 @@ export function SiteFooter() {
           <Link to="/como">Como funciona</Link>
           <Link to="/contato">Contato</Link>
         </nav>
-        <p className="cfy-footer__copy">© {year} Cardapify. Todos os direitos reservados.</p>
+        <p className="cfy-footer__copy">
+          © {year} Cardapify. Todos os direitos reservados. Desenvolvido por{" "}
+          <a
+            href="https://lucasmulato.vercel.app"
+            target="_blank"
+            rel="noreferrer"
+            style={{ fontWeight: 600, textDecoration: "underline" }}
+          >
+            Lucas Mulato
+          </a>{" "}
+          (
+          <a
+            href="https://github.com/lucasmulato"
+            target="_blank"
+            rel="noreferrer"
+            style={{ textDecoration: "underline" }}
+          >
+            GitHub
+          </a>
+          ).
+        </p>
       </div>
     </footer>
   );
