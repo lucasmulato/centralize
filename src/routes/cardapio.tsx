@@ -28,11 +28,20 @@ function CardapioPage() {
     setPicked((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
   }
 
-  const orderText = selected.length
-    ? `Olá! Este é um pedido de exemplo da Cantina Bella Massa (demo CARDAPIFY):\n${selected
-        .map((dish) => `- ${dish.name} — ${formatPrice(dish)}`)
-        .join("\n")}`
-    : "Olá! Quero testar o cardápio digital da Cantina Bella Massa.";
+  const [orderType, setOrderType] = useState<"mesa" | "delivery">("mesa");
+  const [tableNum, setTableNum] = useState("04");
+
+  const orderTextMesa = selected.length
+    ? `*NOVO PEDIDO (MESA ${tableNum}) - Cantina Bella Massa*\n` +
+      selected.map((dish) => `- ${dish.name} — ${formatPrice(dish)}`).join("\n") +
+      `\n\n*Pedido feito no salão com Taxa Zero via Cardapify!*`
+    : `Olá! Quero fazer um pedido na Mesa ${tableNum} da Cantina Bella Massa.`;
+
+  const orderTextDelivery = selected.length
+    ? `*PEDIDO DELIVERY DIRETO (ECONOMIA DE TAXAS) - Cantina Bella Massa*\n` +
+      selected.map((dish) => `- ${dish.name} — ${formatPrice(dish)}`).join("\n") +
+      `\n\n*Pedido direto com o restaurante sem taxas de app!*`
+    : `Olá! Quero pedir delivery direto com a Cantina Bella Massa para economizar nas taxas.`;
 
   const photos = dishes.filter((dish) => dish.image).slice(0, 3);
 
@@ -87,11 +96,42 @@ function CardapioPage() {
                 </button>
               ))}
             </div>
-            <div className="order-bar">
-              <p className="muted">{selected.length === 0 ? "Nenhum prato selecionado." : `${selected.length} ${selected.length === 1 ? "item" : "itens"} no pedido.`}</p>
-              <a className="btn-flame" href={waLink(orderText)} target="_blank" rel="noreferrer">
-                Pedir pelo WhatsApp
-              </a>
+            <div className="order-bar" style={{ display: "flex", flexDirection: "column", gap: "0.75rem", alignItems: "stretch" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <p className="muted" style={{ margin: 0 }}>
+                  {selected.length === 0 ? "Nenhum prato selecionado." : `${selected.length} ${selected.length === 1 ? "item" : "itens"} no pedido.`}
+                </p>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                  <label htmlFor="mesa-input" style={{ fontSize: "0.85rem", color: "#ccc" }}>Mesa:</label>
+                  <input
+                    id="mesa-input"
+                    type="text"
+                    value={tableNum}
+                    onChange={(e) => setTableNum(e.target.value)}
+                    style={{ width: "4rem", padding: "0.25rem 0.5rem", borderRadius: "4px", background: "#1e1e1e", border: "1px solid #444", color: "#fff", textAlign: "center" }}
+                  />
+                </div>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.5rem" }}>
+                <a
+                  className="btn-flame"
+                  style={{ background: "#059669", textAlign: "center", fontSize: "0.85rem", padding: "0.6rem 0.5rem" }}
+                  href={waLink(orderTextMesa)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Pedir na Mesa [{tableNum}]
+                </a>
+                <a
+                  className="btn-flame"
+                  style={{ background: "#10b981", color: "#022c22", fontWeight: 700, textAlign: "center", fontSize: "0.85rem", padding: "0.6rem 0.5rem" }}
+                  href={waLink(orderTextDelivery)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Pedir Direto (Economize)
+                </a>
+              </div>
             </div>
           </div>
         </section>

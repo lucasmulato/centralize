@@ -155,7 +155,7 @@ function MenuStorefront() {
     });
   };
 
-  const handleSendWhatsApp = () => {
+  const handleSendWhatsApp = (mode: "mesa" | "delivery") => {
     const itemsList = Object.entries(cart)
       .map(([id, qty]) => {
         const item = allItems.find((i) => i.id === id);
@@ -165,7 +165,11 @@ function MenuStorefront() {
       .filter(Boolean)
       .join("\n");
 
-    const message = `*NOVO PEDIDO - ${menu.restaurantName}*\n*Local / Mesa:* ${tableNumber}\n-------------------------\n${itemsList}\n-------------------------\n*Total Geral:* R$ ${cartTotal.toFixed(2).replace(".", ",")}\n\n_Cardápio Digital por Cardapify_`;
+    const header = mode === "mesa"
+      ? `*🍽️ NOVO PEDIDO NA MESA [${tableNumber}] - ${menu.restaurantName}*\n_Taxa Zero no Salão / 100% Lucro do Restaurante_`
+      : `*🛵 PEDIDO DIRETO DELIVERY / RETIRADA - ${menu.restaurantName}*\n_Economize nas Taxas dos Aplicativos!_\n*Cliente / Contato:* ${tableNumber}`;
+
+    const message = `${header}\n-------------------------\n${itemsList}\n-------------------------\n*Total:* R$ ${cartTotal.toFixed(2).replace(".", ",")}\n\n_Cardápio Digital por Cardapify_`;
 
     const encoded = encodeURIComponent(message);
     window.open(`https://wa.me/5511999999999?text=${encoded}`, "_blank");
@@ -371,12 +375,21 @@ function MenuStorefront() {
               <span className="text-emerald-400 text-base">R$ {cartTotal.toFixed(2).replace(".", ",")}</span>
             </div>
 
-            <button
-              onClick={handleSendWhatsApp}
-              className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3.5 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 text-sm transition-all"
-            >
-              <span>Enviar Pedido via WhatsApp</span>
-            </button>
+            <div className="space-y-2 pt-1">
+              <button
+                onClick={() => handleSendWhatsApp("mesa")}
+                className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 text-xs sm:text-sm transition-all"
+              >
+                <span>🍽️ Pedir na Mesa [{tableNumber}]</span>
+              </button>
+
+              <button
+                onClick={() => handleSendWhatsApp("delivery")}
+                className="w-full bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 font-semibold py-2.5 rounded-2xl flex items-center justify-center gap-2 text-xs transition-all"
+              >
+                <span>🛵 Pedir Direto com o Restaurante (Economize nas Taxas)</span>
+              </button>
+            </div>
           </div>
         </div>
       )}

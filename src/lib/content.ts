@@ -95,20 +95,20 @@ export const SLIDES = [
   {
     src: "/img/slide-churrasco.jpg",
     alt: "Espetinhos de carne na brasa",
-    title: "Seu cardápio no celular do cliente",
-    text: "A um QR code de distância. Sem app, sem papel, sem encostar em nada.",
+    title: "O parceiro que faltava para o seu restaurante lucrar mais",
+    text: "Chega de perder até 27% em taxas para clientes que já são seus. Centralize o salão e o delivery próprio em um único facilitador inteligente.",
   },
   {
     src: "/img/slide-pizza.jpg",
     alt: "Pizza margherita saída do forno",
-    title: "O cliente aponta a câmera e pede",
-    text: "O cardápio abre no navegador, com prato, descrição e preço na hora.",
+    title: "Taxa Zero no Salão: 100% do lucro é seu",
+    text: "O cliente lê o QR code na mesa, monta o pedido e manda direto para a cozinha via WhatsApp. Sem comissões, sem maquininha presa.",
   },
   {
     src: "/img/slide-brisket.jpg",
     alt: "Costela defumada fatiada na tábua",
-    title: "Você troca o preço em minutos",
-    text: "O QR code impresso continua o mesmo. Nada volta para a gráfica.",
+    title: "Atendimento sem filas e sem garçom sobrecarregado",
+    text: "Mais agilidade nas mesas nos horários de pico. Seu cliente pede em segundos do próprio smartphone.",
   },
   {
     src: "/img/slide-steak.jpg",
@@ -127,16 +127,23 @@ export const BENEFITS: {
 }[] = [
   {
     image: "/img/scene-table.jpg",
-    alt: "Mesa posta com plaquinha de cardápio",
-    title: "Para o cliente",
-    text: "Abre direto pela câmera do celular. Vê o prato e o preço sem baixar app nem fazer cadastro.",
-    href: "/cardapio",
+    alt: "Mesa posta com QR Code Cardapify",
+    title: "Taxa Zero no Salão",
+    text: "100% do lucro da mesa é do seu restaurante. Nada de pagar comissão por cliente que já sentou no seu salão.",
+    href: "/como",
   },
   {
     image: "/img/slide-pizza.jpg",
-    alt: "Pizza recém-assada",
-    title: "Para o dono",
-    text: "Troca preço e prato em minutos, tira do ar o que acabou e para de reimprimir cardápio de papel.",
+    alt: "Cliente pedindo pelo celular",
+    title: "Atendimento Sem Fila",
+    text: "QR code nas mesas para pedidos instantâneos no WhatsApp. Garçom focado em encantar, não em anotar comanda.",
+    href: "/cardapio",
+  },
+  {
+    image: "/img/slide-churrasco.jpg",
+    alt: "Delivery próprio e fidelização",
+    title: "Fidelização Real",
+    text: "Traga seu cliente do iFood e marketplaces para o seu canal direto com vantagens exclusivas e margem protegida.",
     href: "/como",
   },
   {

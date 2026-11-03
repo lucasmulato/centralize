@@ -19,7 +19,7 @@ function Home() {
           <section className="panel panel-dark" aria-labelledby="beneficios">
             <div className="pad">
               <h2 id="beneficios" className="stack-title">
-                Bom para<span>quem come</span>
+                Queremos o melhor<span>para o seu restaurante</span>
               </h2>
             </div>
             <hr className="rule" />
@@ -78,6 +78,20 @@ function Home() {
               Ver planos
             </Link>
           </div>
+
+          <section className="panel panel-dark" style={{ marginTop: "1rem", border: "1px solid rgba(16, 185, 129, 0.4)" }}>
+            <div className="pad">
+              <span style={{ color: "#34d399", fontSize: "0.75rem", textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.05em" }}>
+                Missão & Parceria Real
+              </span>
+              <h2 style={{ fontSize: "1.25rem", margin: "0.25rem 0 0.5rem 0", color: "#fff" }}>
+                O parceiro que faltava para o seu restaurante lucrar mais
+              </h2>
+              <p className="muted" style={{ fontSize: "0.9rem", lineHeight: 1.5, margin: 0 }}>
+                Chega de perder até 27% em taxas de entrega para clientes que já são seus. Centralize o salão e o delivery próprio em um único facilitador inteligente.
+              </p>
+            </div>
+          </section>
 
           <section className="panel panel-paper" aria-labelledby="especiais">
             <div className="pad">
