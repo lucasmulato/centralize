@@ -1,20 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronUp, Menu, X } from "lucide-react";
+import { ChevronUp, Menu, X, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { CATEGORIES } from "@/lib/content";
-
-const LINKS = [
-  { to: "/", label: "Início", exact: true },
-  { to: "/galeria", label: "Galeria", exact: false },
-  { to: "/como", label: "Sobre", exact: false },
-  { to: "/contato", label: "Contato", exact: false },
-] as const;
+import { waLink } from "@/lib/content";
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
   const [stuck, setStuck] = useState(false);
-  const onMenu = pathname.startsWith("/cardapio");
 
   useEffect(() => {
     const onScroll = () => setStuck(window.scrollY > 8);
@@ -23,69 +15,89 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  useEffect(() => { setOpen(false); }, [pathname]);
+
+  const isMenuPage = pathname.startsWith("/menu/");
+
+  // Hide default header on menu storefronts (they have their own)
+  if (isMenuPage) return null;
 
   return (
-    <header className={stuck ? "site-header is-stuck" : "site-header"}>
-      <div className="wrap header-bar">
-        <Link to="/" className="brand">
-          Carda<span>pify</span>
-          <small>Cardápio digital</small>
+    <header className={`cfy-header${stuck ? " cfy-header--stuck" : ""}`}>
+      <div className="cfy-wrap cfy-header__bar">
+        {/* Brand */}
+        <Link to="/" className="cfy-brand">
+          <span className="cfy-brand__name">Cardapify</span>
+          <span className="cfy-brand__tagline">Hub de Pedidos</span>
         </Link>
+
+        {/* Desktop nav */}
+        <nav className="cfy-nav" aria-label="Navegação principal">
+          <Link to="/cardapio" search={{ cat: "comidas" }} className="cfy-nav__link">Demo</Link>
+          <Link to="/como" className="cfy-nav__link">Como funciona</Link>
+          <Link to="/contato" className="cfy-nav__link">Contato</Link>
+          <a
+            href={waLink("Olá! Quero o cardápio digital do meu restaurante.")}
+            target="_blank"
+            rel="noreferrer"
+            className="cfy-btn cfy-btn--primary cfy-btn--sm"
+          >
+            Criar Cardápio <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </nav>
+
+        {/* Mobile toggle */}
         <button
-          className="nav-toggle"
+          className="cfy-nav-toggle"
           type="button"
           aria-expanded={open}
-          aria-controls="site-nav"
+          aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          <span className="sr">{open ? "Fechar menu" : "Abrir menu"}</span>
+          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          <span className="sr-only">{open ? "Fechar menu" : "Abrir menu"}</span>
         </button>
-        <nav aria-label="Principal">
-          <ul id="site-nav" className={open ? "nav-list open" : "nav-list"}>
-            <li>
-              <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "is-active" }}>
-                Início
-              </Link>
-            </li>
-            <li className={onMenu ? "has-sub is-active" : "has-sub"}>
-              <Link to="/cardapio" search={{ cat: "comidas" }} activeProps={{ className: "is-active" }}>
-                Menu
-              </Link>
-              <div className="sub">
-                {CATEGORIES.map((cat) => (
-                  <Link key={cat.id} to="/cardapio" search={{ cat: cat.id }}>
-                    {cat.label}
-                  </Link>
-                ))}
-              </div>
-            </li>
-            {LINKS.slice(1).map((item) => (
-              <li key={item.to}>
-                <Link to={item.to} activeOptions={{ exact: item.exact }} activeProps={{ className: "is-active" }}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
+
+      {/* Mobile drawer */}
+      {open && (
+        <div id="mobile-nav" className="cfy-mobile-nav">
+          <Link to="/cardapio" search={{ cat: "comidas" }} className="cfy-mobile-nav__link">Demo ao Vivo</Link>
+          <Link to="/como" className="cfy-mobile-nav__link">Como Funciona</Link>
+          <Link to="/contato" className="cfy-mobile-nav__link">Contato</Link>
+          <a
+            href={waLink("Olá! Quero o cardápio digital do meu restaurante.")}
+            target="_blank"
+            rel="noreferrer"
+            className="cfy-btn cfy-btn--primary cfy-mobile-nav__cta"
+          >
+            Criar Cardápio Gratuito <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      )}
     </header>
   );
 }
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  if (pathname.startsWith("/menu/")) return null;
+
   return (
-    <footer className="site-footer">
-      <div className="wrap">
-        <p>
-          <strong>CARDAPIFY</strong> © {year}. Cardápios digitais para restaurantes.{" "}
-          <Link to="/contato">Fale comigo</Link>
-        </p>
+    <footer className="cfy-footer">
+      <div className="cfy-wrap cfy-footer__inner">
+        <div>
+          <p className="cfy-footer__brand">Cardapify</p>
+          <p className="cfy-footer__tagline">O hub de pedidos que coloca o lucro de volta no bolso do restaurante.</p>
+        </div>
+        <nav aria-label="Links do rodapé" className="cfy-footer__nav">
+          <Link to="/">Início</Link>
+          <Link to="/cardapio" search={{ cat: "comidas" }}>Demo</Link>
+          <Link to="/como">Como funciona</Link>
+          <Link to="/contato">Contato</Link>
+        </nav>
+        <p className="cfy-footer__copy">© {year} Cardapify. Todos os direitos reservados.</p>
       </div>
     </footer>
   );
@@ -101,8 +113,13 @@ export function ToTop() {
   }, []);
   if (!show) return null;
   return (
-    <button className="to-top" type="button" aria-label="Voltar ao topo" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-      <ChevronUp aria-hidden="true" />
+    <button
+      className="cfy-to-top"
+      type="button"
+      aria-label="Voltar ao topo"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    >
+      <ChevronUp size={20} aria-hidden="true" />
     </button>
   );
 }

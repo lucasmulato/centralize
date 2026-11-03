@@ -1,246 +1,164 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { MessageCircle, Phone } from "lucide-react";
-import { HeroSlider } from "@/components/slider";
-import { BENEFITS, GALLERY, MENU, PLANS, waLink } from "@/lib/content";
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { waLink } from "@/lib/content";
+import { ValueProps } from "@/components/landing/ValueProps";
+import { RoiCalculator } from "@/components/landing/RoiCalculator";
+import { PhoneMockup } from "@/components/landing/PhoneMockup";
 
 export const Route = createFileRoute("/")({
   component: Home,
+  head: () => ({
+    meta: [
+      { title: "Cardapify — Pare de pagar 27% de taxa para quem já é seu cliente" },
+      {
+        name: "description",
+        content:
+          "Hub de pedidos que centraliza o salão, o WhatsApp e o delivery próprio do seu restaurante. Taxa zero no salão. QR code nas mesas. 100% do lucro é seu.",
+      },
+      { property: "og:title", content: "Cardapify — Hub de Pedidos para Restaurantes" },
+      { property: "og:description", content: "Pare de perder 27% em taxas. Centralize o salão e o delivery direto em um único link." },
+      { property: "og:type", content: "website" },
+    ],
+  }),
 });
 
 function Home() {
-  const specials = MENU.comidas.slice(0, 4);
-  const photos = GALLERY.slice(0, 4);
-  const completo = PLANS[1];
+  const ctaHref = waLink("Olá! Quero criar o cardápio digital do meu restaurante gratuitamente.");
 
   return (
-    <main className="page">
-      <div className="wrap home-grid">
-        <div>
-          <section className="panel panel-dark" aria-labelledby="beneficios">
-            <div className="pad">
-              <h2 id="beneficios" className="stack-title">
-                Queremos o melhor<span>para o seu restaurante</span>
-              </h2>
-            </div>
-            <hr className="rule" />
-            {BENEFITS.map((item) => (
-              <div key={item.title}>
-                <article className="event pad">
-                  <img src={item.image} alt={item.alt} />
-                  <h3>
-                    <Link to={item.href}>{item.title}</Link>
-                  </h3>
-                  <p className="muted">{item.text}</p>
-                </article>
-                <hr className="rule" />
-              </div>
-            ))}
-            <div className="pad">
-              <Link className="btn-flame" to="/como">
-                Ver tudo
-              </Link>
-            </div>
-          </section>
-
-          <section className="panel panel-ash" aria-labelledby="fale">
-            <div className="pad">
-              <h2 id="fale" className="stack-title">
-                Fale<span>comigo</span>
-              </h2>
-            </div>
-            <hr className="rule" />
-            <div className="pad">
-              <ul className="socials">
-                <li>
-                  <a href={waLink("Olá! Quero saber mais sobre o CARDAPIFY.")} target="_blank" rel="noreferrer">
-                    <MessageCircle aria-hidden="true" />
-                    <span className="sr">WhatsApp</span>
-                  </a>
-                </li>
-                <li>
-                  <Link to="/contato">
-                    <Phone aria-hidden="true" />
-                    <span className="sr">Contato</span>
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </section>
-        </div>
-
-        <div className="col-center">
-          <HeroSlider />
-          <div className="btn-row">
-            <Link className="btn-flame" to="/contato">
-              Quero o cardápio do meu restaurante
-            </Link>
-            <Link className="btn-flame" to="/como" hash="planos">
-              Ver planos
-            </Link>
-          </div>
-
-          <section className="panel panel-dark" style={{ marginTop: "1rem", border: "1px solid rgba(16, 185, 129, 0.4)" }}>
-            <div className="pad">
-              <span style={{ color: "#34d399", fontSize: "0.75rem", textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.05em" }}>
-                Missão & Parceria Real
-              </span>
-              <h2 style={{ fontSize: "1.25rem", margin: "0.25rem 0 0.5rem 0", color: "#fff" }}>
-                O parceiro que faltava para o seu restaurante lucrar mais
-              </h2>
-              <p className="muted" style={{ fontSize: "0.9rem", lineHeight: 1.5, margin: 0 }}>
-                Chega de perder até 27% em taxas de entrega para clientes que já são seus. Centralize o salão e o delivery próprio em um único facilitador inteligente.
-              </p>
-            </div>
-          </section>
-
-          <section className="panel panel-paper" aria-labelledby="especiais">
-            <div className="pad">
-              <h2 id="especiais" className="stack-title ink">
-                Cardápio<span>especial</span>
-              </h2>
-            </div>
-            <hr className="rule" />
-            <div className="pad">
-              <p className="muted">Exemplo ilustrativo da Cantina Bella Massa. É assim que o cliente vê prato e preço.</p>
-              <div className="specials">
-                {specials.map((dish) => (
-                  <article className="special" key={dish.id}>
-                    {dish.image ? <img src={dish.image} alt="" /> : null}
-                    <h3>
-                      <Link to="/cardapio" search={{ cat: "comidas" }}>
-                        {dish.name}
-                      </Link>
-                    </h3>
-                    <p>{dish.desc}</p>
-                    <p className="price">
-                      <small className="prefix">R$</small>
-                      {dish.reais}
-                      <small>,{dish.cents}</small>
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </div>
-            <hr className="rule" />
-            <div className="pad">
-              <Link className="btn-flame" to="/cardapio" search={{ cat: "comidas" }}>
-                Ver cardápio
-              </Link>
-            </div>
-          </section>
-
-          <section className="panel panel-paper" aria-labelledby="fotos">
-            <div className="pad">
-              <h2 id="fotos" className="stack-title ink">
-                Últimas<span>fotos</span>
-              </h2>
-            </div>
-            <hr className="rule" />
-            <div className="pad">
-              <div className="shot-grid">
-                {photos.map((shot) => (
-                  <Link key={shot.src + shot.sub} className="shot" to="/galeria">
-                    <img src={shot.src} alt={shot.alt} />
-                    <span className="veil">
-                      <span>
-                        <strong>{shot.title}</strong>
-                        <span>{shot.sub}</span>
-                      </span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-              <div className="btn-row">
-                <Link className="btn-flame" to="/galeria">
-                  Ver galeria
-                </Link>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <div>
-          <section className="panel panel-ember" aria-labelledby="horas">
-            <div className="pad">
-              <h2 id="horas" className="stack-title">
-                Nosso<span>horário</span>
-              </h2>
-            </div>
-            <hr className="rule" />
-            <div className="pad">
-              <ul className="hours">
-                <li>
-                  <p className="when">Segunda a sexta</p>
-                  <p>9h às 18h</p>
-                </li>
-                <li>
-                  <p className="when">Sábado</p>
-                  <p>9h às 13h</p>
-                </li>
-              </ul>
-              <p>Mande mensagem a qualquer hora. Se eu estiver disponível, respondo na hora.</p>
-            </div>
-          </section>
-
-          <section className="panel panel-ash" aria-labelledby="reserva">
-            <div className="pad">
-              <h2 id="reserva" className="stack-title">
-                Chama no<span>WhatsApp</span>
-              </h2>
-            </div>
-            <hr className="rule" />
-            <div className="pad">
-              <div className="phone-box">
-                <Phone size={40} aria-hidden="true" />
-                <p className="tel">(11) 98886-9469</p>
-                <p className="muted">Me conta o nome do restaurante e manda o cardápio como estiver: foto, PDF ou texto.</p>
-              </div>
-              <a className="btn-flame" href={waLink("Olá! Quero o cardápio digital do meu restaurante.")} target="_blank" rel="noreferrer">
-                Abrir conversa
+    <main className="cfy-landing">
+      {/* ── HERO ──────────────────────────────────────────────── */}
+      <section className="cfy-hero" aria-labelledby="hero-heading">
+        <div className="cfy-wrap cfy-hero__inner">
+          <div className="cfy-hero__copy">
+            <span className="cfy-badge">Hub All-in-One para Restaurantes</span>
+            <h1 id="hero-heading" className="cfy-hero__heading">
+              Pare de pagar{" "}
+              <span className="cfy-hero__accent">27% de taxa</span>{" "}
+              para quem já é seu cliente.
+            </h1>
+            <p className="cfy-hero__sub">
+              O hub inteligente que centraliza o salão, o WhatsApp e o delivery
+              próprio do seu restaurante em um único link. Sem mensalidades abusivas.
+              Sem intermediários.
+            </p>
+            <div className="cfy-hero__actions">
+              <a
+                href={ctaHref}
+                target="_blank"
+                rel="noreferrer"
+                className="cfy-btn cfy-btn--primary cfy-btn--lg"
+              >
+                Criar Cardápio Gratuito <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+              <a href="/cardapio?cat=comidas" className="cfy-btn cfy-btn--ghost cfy-btn--lg">
+                Ver demonstração ao vivo <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
-          </section>
+            <p className="cfy-hero__proof">
+              ✓ Sem cartão de crédito &nbsp;·&nbsp; ✓ Ativo em menos de 24h &nbsp;·&nbsp; ✓ Taxa zero no salão
+            </p>
+          </div>
+          <div className="cfy-hero__visual" aria-hidden="true">
+            <PhoneMockup />
+          </div>
+        </div>
+      </section>
 
-          <section className="panel panel-dark" aria-labelledby="historia">
-            <div className="pad">
-              <h2 id="historia" className="stack-title">
-                Como<span>funciona</span>
-              </h2>
-              <p className="muted">Você não precisa entender de site. Eu cuido de tudo, do cardápio impresso ao QR da mesa.</p>
-              <ol className="plain-list">
-                <li className="muted">1. Você envia os pratos e os preços.</li>
-                <li className="muted">2. Eu monto o site com a cara do restaurante.</li>
-                <li className="muted">3. Você recebe o QR code e cola na mesa.</li>
-              </ol>
-              <Link className="btn-flame" to="/como">
-                Ler mais
-              </Link>
-            </div>
-          </section>
-
-          <section className="panel panel-ash" aria-labelledby="planos-mini">
-            <div className="pad">
-              <h2 id="planos-mini" className="stack-title">
-                Planos
-              </h2>
-            </div>
-            <hr className="rule" />
-            <div className="pad">
-              <article className="quote">
-                <div className="bubble">
-                  <p>
-                    O plano {completo.name} sai {completo.price} {completo.note}: cardápio, WhatsApp, domínio e preço atualizado sem limite.
-                  </p>
-                </div>
-                <Link to="/como" hash="planos">
-                  Ver os três planos
-                </Link>
-              </article>
-              <p className="muted">Tem também o Essencial, pagamento único, e o Rede para várias unidades.</p>
-            </div>
-          </section>
+      {/* ── SOCIAL PROOF BAR ─────────────────────────────────── */}
+      <div className="cfy-proof-bar">
+        <div className="cfy-wrap cfy-proof-bar__inner">
+          <span>🇧🇷 Feito para o restaurante brasileiro</span>
+          <span className="cfy-proof-bar__sep" aria-hidden="true">·</span>
+          <span>Pedido no QR → WhatsApp em &lt; 30 segundos</span>
+          <span className="cfy-proof-bar__sep" aria-hidden="true">·</span>
+          <span>Funciona em qualquer celular, sem app</span>
         </div>
       </div>
+
+      {/* ── VALUE PROPS ──────────────────────────────────────── */}
+      <section className="cfy-section" aria-labelledby="value-heading">
+        <div className="cfy-wrap">
+          <h2 id="value-heading" className="cfy-section__heading">
+            Por que restaurantes estão migrando para o Cardapify?
+          </h2>
+          <p className="cfy-section__sub">
+            Chega de depender de plataformas que cobram caro pelos seus próprios clientes.
+          </p>
+          <ValueProps />
+        </div>
+      </section>
+
+      {/* ── ROI CALCULATOR ───────────────────────────────────── */}
+      <section className="cfy-section cfy-section--alt" aria-labelledby="calc-heading">
+        <div className="cfy-wrap">
+          <h2 id="calc-heading" className="cfy-section__heading">
+            Quanto você está perdendo agora?
+          </h2>
+          <p className="cfy-section__sub">
+            Ajuste os sliders com o volume real do seu restaurante.
+          </p>
+          <RoiCalculator />
+        </div>
+      </section>
+
+      {/* ── HOW IT WORKS ─────────────────────────────────────── */}
+      <section className="cfy-section" aria-labelledby="how-heading">
+        <div className="cfy-wrap">
+          <h2 id="how-heading" className="cfy-section__heading">
+            Simples de implementar. Rápido de ver resultado.
+          </h2>
+          <ol className="cfy-steps">
+            <li className="cfy-steps__item">
+              <span className="cfy-steps__num">01</span>
+              <div>
+                <strong className="cfy-steps__title">Você envia o cardápio</strong>
+                <p className="cfy-steps__text">
+                  Foto, PDF, texto no WhatsApp — qualquer formato. Nossa IA estrutura tudo automaticamente.
+                </p>
+              </div>
+            </li>
+            <li className="cfy-steps__item">
+              <span className="cfy-steps__num">02</span>
+              <div>
+                <strong className="cfy-steps__title">Montamos o cardápio digital</strong>
+                <p className="cfy-steps__text">
+                  Com o nome, cores e identidade do seu restaurante. Ativo em menos de 24 horas.
+                </p>
+              </div>
+            </li>
+            <li className="cfy-steps__item">
+              <span className="cfy-steps__num">03</span>
+              <div>
+                <strong className="cfy-steps__title">QR code na mesa, pedido no WhatsApp</strong>
+                <p className="cfy-steps__text">
+                  O cliente aponta a câmera, monta o pedido e manda direto para a cozinha. Taxa zero no salão.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      {/* ── FINAL CTA ────────────────────────────────────────── */}
+      <section className="cfy-cta-section" aria-labelledby="cta-heading">
+        <div className="cfy-wrap cfy-cta-section__inner">
+          <h2 id="cta-heading" className="cfy-cta-section__heading">
+            Pronto para parar de pagar comissão por clientes que já são seus?
+          </h2>
+          <a
+            href={ctaHref}
+            target="_blank"
+            rel="noreferrer"
+            className="cfy-btn cfy-btn--primary cfy-btn--xl"
+          >
+            Criar Cardápio Gratuito Agora <ArrowUpRight size={20} aria-hidden="true" />
+          </a>
+          <p className="cfy-cta-section__note">
+            Sem compromisso. Sem cartão. Você vê funcionando antes de pagar qualquer coisa.
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

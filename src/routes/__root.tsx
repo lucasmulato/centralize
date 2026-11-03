@@ -9,13 +9,15 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CARDAPIFY — Cardápio digital com QR code" },
+      { title: "Cardapify — Hub de Pedidos para Restaurantes" },
       {
         name: "description",
         content:
-          "Sites de cardápio digital com QR code para restaurantes. Sem app, sem toque, fácil de atualizar.",
+          "Hub de pedidos que centraliza o salão, WhatsApp e delivery próprio do seu restaurante. Taxa zero no salão. QR code nas mesas. Sem taxas abusivas de plataformas.",
       },
-      { name: "theme-color", content: "#2b1c13" },
+      { name: "theme-color", content: "#fbfbfd" },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Cardapify" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -24,7 +26,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap",
       },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
