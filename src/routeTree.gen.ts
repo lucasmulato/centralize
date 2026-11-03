@@ -14,6 +14,7 @@ import { Route as CardapioRouteImport } from './routes/cardapio'
 import { Route as ComoRouteImport } from './routes/como'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as GaleriaRouteImport } from './routes/galeria'
+import { Route as MenuTenantSlugRouteImport } from './routes/menu.$tenantSlug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const GaleriaRoute = GaleriaRouteImport.update({
   path: '/galeria',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MenuTenantSlugRoute = MenuTenantSlugRouteImport.update({
+  id: '/menu/$tenantSlug',
+  path: '/menu/$tenantSlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/como': typeof ComoRoute
   '/contato': typeof ContatoRoute
   '/galeria': typeof GaleriaRoute
+  '/menu/$tenantSlug': typeof MenuTenantSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/como': typeof ComoRoute
   '/contato': typeof ContatoRoute
   '/galeria': typeof GaleriaRoute
+  '/menu/$tenantSlug': typeof MenuTenantSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,14 @@ export interface FileRoutesById {
   '/como': typeof ComoRoute
   '/contato': typeof ContatoRoute
   '/galeria': typeof GaleriaRoute
+  '/menu/$tenantSlug': typeof MenuTenantSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cardapio' | '/como' | '/contato' | '/galeria'
+  fullPaths: '/' | '/cardapio' | '/como' | '/contato' | '/galeria' | '/menu/$tenantSlug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cardapio' | '/como' | '/contato' | '/galeria'
-  id: '__root__' | '/' | '/cardapio' | '/como' | '/contato' | '/galeria'
+  to: '/' | '/cardapio' | '/como' | '/contato' | '/galeria' | '/menu/$tenantSlug'
+  id: '__root__' | '/' | '/cardapio' | '/como' | '/contato' | '/galeria' | '/menu/$tenantSlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +86,7 @@ export interface RootRouteChildren {
   ComoRoute: typeof ComoRoute
   ContatoRoute: typeof ContatoRoute
   GaleriaRoute: typeof GaleriaRoute
+  MenuTenantSlugRoute: typeof MenuTenantSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +126,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GaleriaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/menu/$tenantSlug': {
+      id: '/menu/$tenantSlug'
+      path: '/menu/$tenantSlug'
+      fullPath: '/menu/$tenantSlug'
+      preLoaderRoute: typeof MenuTenantSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +142,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComoRoute: ComoRoute,
   ContatoRoute: ContatoRoute,
   GaleriaRoute: GaleriaRoute,
+  MenuTenantSlugRoute: MenuTenantSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
