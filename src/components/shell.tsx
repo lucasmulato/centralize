@@ -27,8 +27,8 @@ export function SiteHeader() {
       <div className="cfy-wrap cfy-header__bar">
         {/* Brand */}
         <Link to="/" className="cfy-brand">
-          <span className="cfy-brand__name">Cardapify</span>
-          <span className="cfy-brand__tagline">Hub de Pedidos</span>
+          <span className="cfy-brand__name">CENTRALIZE</span>
+          <span className="cfy-brand__tagline">O Co-Gerente PME</span>
         </Link>
 
         {/* Desktop nav */}
@@ -37,12 +37,12 @@ export function SiteHeader() {
           <Link to="/como" className="cfy-nav__link">Como funciona</Link>
           <Link to="/contato" className="cfy-nav__link">Contato</Link>
           <a
-            href={waLink("Olá! Quero o cardápio digital do meu restaurante.")}
+            href={waLink("Olá! Quero ativar o CENTRALIZE para o meu negócio.")}
             target="_blank"
             rel="noreferrer"
             className="cfy-btn cfy-btn--primary cfy-btn--sm"
           >
-            Criar Cardápio <ArrowUpRight size={14} aria-hidden="true" />
+            Começar Agora <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </nav>
 
@@ -66,12 +66,12 @@ export function SiteHeader() {
           <Link to="/como" className="cfy-mobile-nav__link">Como Funciona</Link>
           <Link to="/contato" className="cfy-mobile-nav__link">Contato</Link>
           <a
-            href={waLink("Olá! Quero o cardápio digital do meu restaurante.")}
+            href={waLink("Olá! Quero ativar o CENTRALIZE para o meu negócio.")}
             target="_blank"
             rel="noreferrer"
             className="cfy-btn cfy-btn--primary cfy-mobile-nav__cta"
           >
-            Criar Cardápio Gratuito <ArrowUpRight size={16} aria-hidden="true" />
+            Começar Agora <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
       )}
@@ -88,8 +88,8 @@ export function SiteFooter() {
     <footer className="cfy-footer">
       <div className="cfy-wrap cfy-footer__inner">
         <div>
-          <p className="cfy-footer__brand">Cardapify</p>
-          <p className="cfy-footer__tagline">O hub de pedidos que coloca o lucro de volta no bolso do restaurante.</p>
+          <p className="cfy-footer__brand">CENTRALIZE</p>
+          <p className="cfy-footer__tagline">O hub de operações e retenção que coloca o lucro de volta no caixa do MEI e PME.</p>
         </div>
         <nav aria-label="Links do rodapé" className="cfy-footer__nav">
           <Link to="/">Início</Link>
@@ -98,7 +98,7 @@ export function SiteFooter() {
           <Link to="/contato">Contato</Link>
         </nav>
         <p className="cfy-footer__copy">
-          © {year} Cardapify. Todos os direitos reservados. Desenvolvido por{" "}
+          © {year} CENTRALIZE. Todos os direitos reservados. Desenvolvido por{" "}
           <a
             href="https://lucasmulato.vercel.app"
             target="_blank"

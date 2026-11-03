@@ -6,34 +6,34 @@ interface ValueCard {
 
 const cards: ValueCard[] = [
   {
-    stat: "0%",
-    subtitle: "Taxa Zero no Salão",
-    body: "Seus clientes escaneiam o QR code na mesa e 100% do lucro fica com você. Sem comissões, sem intermediários.",
+    stat: "60%",
+    subtitle: "Clientes somem sem pós-venda",
+    body: "Mais da metade dos clientes de pequenas empresas nunca mais voltam por simples falta de lembrete ativo. O CENTRALIZE identifica quem sumiu após 30 dias.",
   },
   {
-    stat: "27%",
-    subtitle: "É o que você perde hoje",
-    body: "Cada pedido via iFood ou Rappi custa até 27% do seu faturamento. Isso é o lucro que deveria ser seu.",
+    stat: "R$ 0",
+    subtitle: "Custo com APIs de IA",
+    body: "Arquitetura determinística (CRON jobs, triggers SQL e Webhooks rápidos). Sem surpresas na fatura no fim do mês — apenas R$ 89 fixos no plano essencial.",
   },
   {
-    stat: "3×",
-    subtitle: "Mais Giro de Mesa",
-    body: "Pedidos instantâneos via WhatsApp reduzem o tempo de atendimento e aumentam o faturamento por hora.",
+    stat: "1-Clique",
+    subtitle: "Ação direta no WhatsApp",
+    body: "Sem painéis poluídos ou excesso de configurações. Toque no botão e a mensagem de reativação personalizada já abre pronta no WhatsApp do cliente.",
   },
 ];
 
 export function ValueProps() {
   return (
-    <section className="bg-[#FBFBFD] py-20 px-4">
+    <section className="bg-[#FBFBFD] py-16 px-4">
       <div className="max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {cards.map((card) => (
             <div
               key={card.stat}
-              className="border border-[#E5E5E5] rounded-2xl bg-[#FBFBFD] px-8 py-10 flex flex-col gap-3"
+              className="border border-slate-200 rounded-2xl bg-white px-7 py-9 flex flex-col gap-3 shadow-xs"
             >
               {/* Big stat */}
-              <p className="text-6xl font-black tracking-tighter text-[#111113] leading-none">
+              <p className="text-5xl md:text-6xl font-black tracking-tighter text-[#111113] leading-none">
                 {card.stat}
               </p>
 

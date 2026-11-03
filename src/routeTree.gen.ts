@@ -74,10 +74,19 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cardapio' | '/como' | '/contato' | '/galeria' | '/menu/$tenantSlug'
+  fullPaths:
+    '/' | '/cardapio' | '/como' | '/contato' | '/galeria' | '/menu/$tenantSlug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cardapio' | '/como' | '/contato' | '/galeria' | '/menu/$tenantSlug'
-  id: '__root__' | '/' | '/cardapio' | '/como' | '/contato' | '/galeria' | '/menu/$tenantSlug'
+  to:
+    '/' | '/cardapio' | '/como' | '/contato' | '/galeria' | '/menu/$tenantSlug'
+  id:
+    | '__root__'
+    | '/'
+    | '/cardapio'
+    | '/como'
+    | '/contato'
+    | '/galeria'
+    | '/menu/$tenantSlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {

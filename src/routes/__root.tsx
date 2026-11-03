@@ -9,15 +9,15 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Cardapify — Hub de Pedidos para Restaurantes" },
+      { title: "CENTRALIZE — O Co-Gerente PME & Hub All-in-One" },
       {
         name: "description",
         content:
-          "Hub de pedidos que centraliza o salão, WhatsApp e delivery próprio do seu restaurante. Taxa zero no salão. QR code nas mesas. Sem taxas abusivas de plataformas.",
+          "O Hub de Operações, Vendas e Co-Gerente Digital para MEIs e PMEs. Arquitetura determinística, retenção de clientes e automações via WhatsApp sem atrito.",
       },
       { name: "theme-color", content: "#fbfbfd" },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Cardapify" },
+      { property: "og:site_name", content: "CENTRALIZE" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

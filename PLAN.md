@@ -1,40 +1,52 @@
-# 🗺️ Cardapify Project Master Plan
+# 🎯 Master Plan: REPO TRANSFORMATION -> CENTRALIZE (O Co-Gerente PME)
 
-## 🎯 Missão, Visão e Valores ("Queremos o Melhores para o Restaurante")
-- **Missão:** Devolver o controle do lucro, do tempo e do atendimento para o dono do restaurante, eliminando taxas abusivas e gargalos operacionais.
-- **Visão:** Ser o sistema operacional unificado (Hub All-in-One) que conecta o salão físico (mesas/balcão) aos canais digitais de forma transparente e lucrativa.
-- **Valores:**
-  - **Parceria real:** O sucesso do restaurante vem em primeiro lugar (taxa zero no salão, margem protegida).
-  - **Simplicidade radical:** Funciona em qualquer celular, sem baixar apps e sem complicação.
-  - **Eficiência sem atrito:** Do QR code na mesa ao pedido direto no WhatsApp em segundos.
+Este documento serve como o blueprint oficial para o agente no repositório (Antigravity). Ele consolida a pivotagem estratégica, a nova arquitetura e os requisitos de desenvolvimento do **CENTRALIZE**.
 
 ---
 
-## 🚀 Fases de Execução & Desenvolvimento
-
-### Fase 1: O Cavalo de Troia (MVP Atual - Foco em Conversão Local & WhatsApp)
-- [ ] Refatorar a Landing Page com o novo posicionamento ("O Facilitador de Pedidos e Lucro do seu Restaurante").
-- [ ] Ajustar o fluxo de checkout para dois caminhos claros:
-  1. **Consumo no Salão (Mesa / Balcão):** Envio direto para o WhatsApp/Cozinha com número da mesa.
-  2. **Delivery Próprio (Fora do Salão):** Opção de pedido direto via WhatsApp com economia de taxas em relação ao iFood/99.
-- [ ] Criar o gerador automático de links de demonstração (Script de onboarding para lojistas).
-
-### Fase 2: O Hub de Vantagens do Lojista (Expansão de Recursos)
-- [ ] Sistema de Upsell automático na hora do pedido (sugestão de adicionais e bebidas).
-- [ ] Módulo "Panfleto Digital / Cupom Sacola iFood" (Landing page de captura para migrar clientes das plataformas para o canal próprio).
-- [ ] Painel administrativo simples para o lojista ligar/desligar itens e fechar o caixa do dia.
-
-### Fase 3: A Visão All-In-One (Rumo ao Ecossistema Climara)
-- [ ] Integração de relatórios de curva ABC de produtos.
-- [ ] Automação de WhatsApp Cloud API para confirmações de pedidos.
-- [ ] Preparação da arquitetura multi-tenant para suportar futuramente a infraestrutura física dos totens solares Climara nos estabelecimentos parceiros.
+## 1. Contexto & Nova Proposta de Valor
+- **Nome Anterior:** Cardapify (Focado apenas em cardápios digitais para restaurantes).
+- **Novo Nome & Posicionamento:** **CENTRALIZE** — O Hub de Operações, Vendas e Co-Gerente Digital para MEIs e Pequenas/Médias Empresas (PMEs) de todos os segmentos (Alimentação, Estética, Serviços, Oficinas).
+- **Filosofia Core ("Anti-SaaS Slop"):** Zero atrito, visual minimalista Swiss/Nordic, mobile-first absoluto, sem excesso de configurações e sem telas poluídas. 
+- **Estratégia de IA / Custos:** **"JARVIS Determinístico"** no plano essencial (R$ 89/mo) — opera 100% via CRON jobs, triggers SQL e webhooks com custo de API **ZERO**. IA Generativa reservada apenas como upsell no Plano Plus (R$ 149/mo) com limites controlados.
 
 ---
 
-## 🛠️ Stack Tecnológica & Regras de IA (Antigravity Rules)
-- **Frontend:** Next.js / React, Tailwind CSS, Componentes leves e responsivos para mobile.
-- **Inference (Zero Cost):** Groq API (`llama-3.3-70b-versatile`) ou Ollama local (`qwen2.5-coder:7b`) para parsing de cardápios e automações.
-- **Diretrizes para o Agente:**
-  - Menos conversa, foco em diffs de código limpos.
-  - Priorizar velocidade de carregamento mobile (< 1.5s).
-  - Manter sempre o foco comercial: **"Colocar mais lucro no bolso do dono do restaurante"**.
+## 2. Arquitetura de Módulos (O Hub All-in-One)
+
+O Centralize atua como um "maestro" que centraliza a operação do MEI através de 3 pilares principais no front-end:
+
+### A. Calculadora de Vendas Perdidas (O Pitch Hook / Hero Section)
+* Widget interativo no topo da Landing Page / Painel.
+* Permite ao lojista inserir volume de clientes/mês e ticket médio para calcular a receita invisível deixada na mesa por falta de retenção.
+
+### B. Feed de Ações Diárias (O "Co-Gerente")
+* Uma linha do tempo estilo feed social minimalista que consolida notificações automáticas:
+  1. **Alerta de Sumidos:** Clientes sem pedidos/compras há mais de 30 dias (Engine SQL).
+  2. **Avisos Financeiros:** Confirmações de Pix recebidos (via Webhooks).
+  3. **Agenda & Lembretes:** Integração com Google Calendar para avisar horários de atendimento.
+  4. **Atalhos de 1 Clique:** Botões para disparar mensagens prontas no WhatsApp (`https://wa.me/`).
+
+### C. Visualização Dupla (Feed Social vs. Kanban)
+* Opção de alternar a visualização entre o **Feed de Tarefas/Alertas** e o **Kanban de Pedidos/Atendimentos** (Novos ➔ Em Andamento ➔ Concluídos).
+
+---
+
+## 3. Stack Tecnológica & Banco de Dados (Supabase / Next.js)
+
+- **Framework:** Next.js (App Router) + Tailwind CSS (Deploy na Vercel).
+- **Banco de Dados (PostgreSQL / Supabase):**
+  - `stores`: Perfis das empresas (id, slug, name, whatsapp, plan).
+  - `customers`: CRM automático gerado pelos pedidos/agendamentos (id, store_id, name, phone, last_order_at, total_orders).
+  - `orders`: Transações de balcão/serviço (id, store_id, customer_id, items, total_amount, status).
+  - `store_integrations`: Tokens OAuth e Webhooks para Google Calendar, Pix e WhatsApp.
+
+---
+
+## 4. Diretrizes de Execução para o Agente (Antigravity)
+
+1. **Eficiência de Tokens:** Sem introduções longas ou explicações redundantes. Entregue código limpo, modular e diffs cirúrgicos.
+2. **Padrão de Design (Swiss Minimalist):** 
+   - Cores: Off-white (`#FBFBFD`), Deep Obsidian (`#111113`), Deep Emerald (`#0F5132`) para sinais de lucro/sucesso.
+   - Tipografia limpa, bordas finas (`border-slate-200`), foco total em usabilidade mobile vertical (320px+).
+3. **Foco no MVP:** Priorizar a implementação da Calculadora interativa no Hero e do componente de Feed de Ações no Dashboard do lojista.
