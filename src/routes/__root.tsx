@@ -2,6 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { SiteFooter, SiteHeader, ToTop } from "@/components/shell";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -9,11 +10,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CENTRALIZE — O Co-Gerente PME & Hub All-in-One" },
+      {
+        title: "CENTRALIZE — Sua presença digital em um só lugar, mais clientes no WhatsApp",
+      },
       {
         name: "description",
         content:
-          "O Hub de Operações, Vendas e Co-Gerente Digital para MEIs e PMEs. Arquitetura determinística, retenção de clientes e automações via WhatsApp sem atrito.",
+          "Centralize cardápio ou catálogo, links e contatos em uma página rápida e profissional. Compartilhe no Instagram, no Google e no WhatsApp e transforme visitantes em clientes.",
       },
       { name: "theme-color", content: "#fbfbfd" },
       { property: "og:type", content: "website" },
@@ -48,6 +51,7 @@ function Root() {
           <Outlet />
           <SiteFooter />
           <ToTop />
+          <WhatsAppFloat />
         </AuthProvider>
         <Scripts />
       </body>

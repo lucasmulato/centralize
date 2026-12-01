@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronUp, Menu, X, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { waLink } from "@/lib/content";
+import { WA_HERO } from "@/lib/content";
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -28,21 +28,20 @@ export function SiteHeader() {
         {/* Brand */}
         <Link to="/" className="cfy-brand">
           <span className="cfy-brand__name">CENTRALIZE</span>
-          <span className="cfy-brand__tagline">O Co-Gerente PME</span>
+          <span className="cfy-brand__tagline">Sua presença digital em um só lugar</span>
         </Link>
 
         {/* Desktop nav */}
         <nav className="cfy-nav" aria-label="Navegação principal">
-          <Link to="/cardapio" search={{ cat: "comidas" }} className="cfy-nav__link">Demo</Link>
-          <Link to="/como" className="cfy-nav__link">Como funciona</Link>
+          <Link to="/" hash="como-funciona" className="cfy-nav__link">Como funciona</Link>
           <Link to="/contato" className="cfy-nav__link">Contato</Link>
           <a
-            href={waLink("Olá! Quero ativar o CENTRALIZE para o meu negócio.")}
+            href={WA_HERO}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="cfy-btn cfy-btn--primary cfy-btn--sm"
           >
-            Começar Agora <ArrowUpRight size={14} aria-hidden="true" />
+            Comece agora <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </nav>
 
@@ -62,16 +61,15 @@ export function SiteHeader() {
       {/* Mobile drawer */}
       {open && (
         <div id="mobile-nav" className="cfy-mobile-nav">
-          <Link to="/cardapio" search={{ cat: "comidas" }} className="cfy-mobile-nav__link">Demo ao Vivo</Link>
-          <Link to="/como" className="cfy-mobile-nav__link">Como Funciona</Link>
+          <Link to="/" hash="como-funciona" className="cfy-mobile-nav__link">Como funciona</Link>
           <Link to="/contato" className="cfy-mobile-nav__link">Contato</Link>
           <a
-            href={waLink("Olá! Quero ativar o CENTRALIZE para o meu negócio.")}
+            href={WA_HERO}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="cfy-btn cfy-btn--primary cfy-mobile-nav__cta"
           >
-            Começar Agora <ArrowUpRight size={16} aria-hidden="true" />
+            Comece agora <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
       )}
@@ -89,12 +87,13 @@ export function SiteFooter() {
       <div className="cfy-wrap cfy-footer__inner">
         <div>
           <p className="cfy-footer__brand">CENTRALIZE</p>
-          <p className="cfy-footer__tagline">O hub de operações e retenção que coloca o lucro de volta no caixa do MEI e PME.</p>
+          <p className="cfy-footer__tagline">
+            Uma página rápida e profissional para MEIs e pequenos negócios venderem mais no WhatsApp.
+          </p>
         </div>
         <nav aria-label="Links do rodapé" className="cfy-footer__nav">
           <Link to="/">Início</Link>
-          <Link to="/cardapio" search={{ cat: "comidas" }}>Demo</Link>
-          <Link to="/como">Como funciona</Link>
+          <Link to="/" hash="como-funciona">Como funciona</Link>
           <Link to="/contato">Contato</Link>
         </nav>
         <p className="cfy-footer__copy">
@@ -102,7 +101,7 @@ export function SiteFooter() {
           <a
             href="https://lucasmulato.vercel.app"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             style={{ fontWeight: 600, textDecoration: "underline" }}
           >
             Lucas Mulato
@@ -111,7 +110,7 @@ export function SiteFooter() {
           <a
             href="https://github.com/lucasmulato"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             style={{ textDecoration: "underline" }}
           >
             GitHub

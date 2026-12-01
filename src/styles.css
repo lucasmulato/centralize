@@ -515,7 +515,7 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 /* ── TO-TOP ──────────────────────────────────────────────── */
 .cfy-to-top {
   position: fixed;
-  bottom: 1.5rem;
+  bottom: 5.5rem;
   right: 1.5rem;
   z-index: 40;
   width: 44px;
@@ -534,6 +534,103 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 .cfy-to-top:hover {
   background: #2a2a2e;
   transform: translateY(-2px);
+}
+
+/* ── IMPLANTAÇÃO EXPRESS (ENTRY OFFER) ───────────────────── */
+.cfy-offer {
+  background: var(--cfy-bg);
+}
+
+.cfy-offer__head {
+  max-width: 720px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.cfy-offer__head .cfy-section__sub {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 0;
+}
+
+.cfy-offer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.cfy-offer__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid var(--cfy-border);
+  border-radius: var(--cfy-radius-lg);
+  box-shadow: var(--cfy-shadow-sm);
+}
+
+.cfy-offer__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--cfy-radius);
+  background: var(--cfy-emerald-light);
+  color: var(--cfy-emerald);
+}
+
+.cfy-offer__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--cfy-ink);
+}
+
+.cfy-offer__text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--cfy-ink-muted);
+}
+
+.cfy-offer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+/* ── FLOATING WHATSAPP ───────────────────────────────────── */
+.cfy-wa-float {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--cfy-emerald-mid);
+  color: #fff;
+  box-shadow: var(--cfy-shadow-lg);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cfy-wa-float:hover {
+  background: var(--cfy-emerald);
+  transform: translateY(-2px);
+  box-shadow: 0 24px 56px rgba(17, 17, 19, 0.22);
+}
+
+.cfy-wa-float svg {
+  width: 28px;
+  height: 28px;
 }
 
 /* ── LANDING COMPONENTS (used from /components/landing/) ─── */
@@ -1221,6 +1318,12 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   .cfy-proof-bar__sep { display: none; }
 
   .cfy-footer__inner { flex-direction: column; gap: 1.25rem; }
+
+  .cfy-wa-float { right: 1rem; bottom: 1rem; width: 52px; height: 52px; }
+  .cfy-to-top { bottom: 4.75rem; right: 1rem; }
+
+  .cfy-offer__actions { flex-direction: column; align-items: stretch; }
+  .cfy-offer__actions .cfy-btn { justify-content: center; }
 }
 
 @media (min-width: 900px) {

@@ -6,6 +6,16 @@ export function waLink(text: string) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 }
 
+// Conversion CTAs — exact pre-filled messages for the commercial landing page.
+export const WA_HERO =
+  "https://wa.me/5511988869469?text=Ol%C3%A1%20Lucas!%20Vi%20o%20Centralize%20e%20quero%20organizar%20minha%20presen%C3%A7a%20digital%20para%20receber%20mais%20clientes%20no%20WhatsApp.";
+
+export const WA_OFERTA =
+  "https://wa.me/5511988869469?text=Ol%C3%A1%20Lucas!%20Quero%20montar%20a%20p%C3%A1gina%20do%20meu%20neg%C3%B3cio%20no%20Centralize%20e%20come%C3%A7ar%20a%20receber%20mais%20clientes.";
+
+export const WA_DIAGNOSTICO =
+  "https://wa.me/5511988869469?text=Ol%C3%A1%20Lucas!%20Quero%20um%20diagn%C3%B3stico%20r%C3%A1pido%20de%20como%20melhorar%20minhas%20vendas%20e%20capta%C3%A7%C3%A3o%20de%20clientes%20no%20digital.";
+
 export type Category = "comidas" | "bebidas" | "sobremesas";
 
 export type Dish = {
