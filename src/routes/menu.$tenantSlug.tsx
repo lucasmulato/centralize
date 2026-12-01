@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search, ShoppingBag, Plus, Minus, ArrowRight, CheckCircle2 } from "lucide-react";
 import { type CardapifyMenu, type MenuItem } from "@/lib/types/menu";
+import { WHATSAPP } from "@/lib/content";
 
 // Preloaded demo menus
 export const DEMO_MENUS: Record<string, CardapifyMenu> = {
@@ -169,10 +170,10 @@ function MenuStorefront() {
       ? `*🍽️ NOVO PEDIDO NA MESA [${tableNumber}] - ${menu.restaurantName}*\n_Taxa Zero no Salão / 100% Lucro do Restaurante_`
       : `*🛵 PEDIDO DIRETO DELIVERY / RETIRADA - ${menu.restaurantName}*\n_Economize nas Taxas dos Aplicativos!_\n*Cliente / Contato:* ${tableNumber}`;
 
-    const message = `${header}\n-------------------------\n${itemsList}\n-------------------------\n*Total:* R$ ${cartTotal.toFixed(2).replace(".", ",")}\n\n_Cardápio Digital por Cardapify_`;
+    const message = `${header}\n-------------------------\n${itemsList}\n-------------------------\n*Total:* R$ ${cartTotal.toFixed(2).replace(".", ",")}\n\n_Página feita no Centralize_`;
 
     const encoded = encodeURIComponent(message);
-    window.open(`https://wa.me/5511999999999?text=${encoded}`, "_blank");
+    window.open(`https://wa.me/${WHATSAPP}?text=${encoded}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -181,7 +182,9 @@ function MenuStorefront() {
       <header className="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 shadow-lg">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">Cardapify Mobile</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              Centralize · Cardápio
+            </span>
             <h1 className="text-xl font-bold text-white tracking-tight">{menu.restaurantName}</h1>
           </div>
           <div className="flex items-center gap-2">

@@ -1,36 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { PLANS, waLink } from "@/lib/content";
-
-type Search = { plano?: string };
+import { WA_DIAGNOSTICO, waLink } from "@/lib/content";
 
 export const Route = createFileRoute("/contato")({
-  validateSearch: (search: Record<string, unknown>): Search => {
-    if (typeof search.plano === "string" && search.plano) return { plano: search.plano };
-    return {};
-  },
   component: ContatoPage,
 });
 
 function ContatoPage() {
-  const { plano } = Route.useSearch();
   const [nome, setNome] = useState("");
-  const [restaurante, setRestaurante] = useState("");
+  const [negocio, setNegocio] = useState("");
   const [cidade, setCidade] = useState("");
-  const [escolha, setEscolha] = useState(plano || "completo");
   const [erro, setErro] = useState("");
 
   function enviar(event: FormEvent) {
     event.preventDefault();
-    if (!nome.trim() || !restaurante.trim()) {
-      setErro("Me diz seu nome e o nome do restaurante.");
+    if (!nome.trim() || !negocio.trim()) {
+      setErro("Me diz seu nome e o nome do seu negócio.");
       return;
     }
     setErro("");
-    const planoNome = PLANS.find((item) => item.id === escolha)?.name ?? "ainda sem plano definido";
-    const text = `Olá! Sou ${nome.trim()}, do restaurante ${restaurante.trim()}${
+    const text = `Olá Lucas! Sou ${nome.trim()}, do negócio ${negocio.trim()}${
       cidade.trim() ? ` (${cidade.trim()})` : ""
-    }. Quero saber mais sobre o CARDAPIFY. Plano de interesse: ${planoNome}.`;
+    }. Quero saber como o Centralize pode me ajudar a receber mais clientes no WhatsApp.`;
     window.open(waLink(text), "_blank", "noopener,noreferrer");
   }
 
@@ -39,8 +30,10 @@ function ContatoPage() {
       <div className="wrap">
         <section className="map-band">
           <div>
-            <h1>Atendimento em todo o Brasil</h1>
-            <p>O cardápio fica no ar. A conversa é pelo WhatsApp — sem precisar passar na loja.</p>
+            <h1>Fale comigo</h1>
+            <p>
+              Atendimento em todo o Brasil. A conversa é pelo WhatsApp — sem precisar passar na loja.
+            </p>
           </div>
         </section>
         <div className="split">
@@ -56,6 +49,16 @@ function ContatoPage() {
               <p>Sábado, 9h às 13h</p>
               <h3>Como funciona a resposta</h3>
               <p>Mande mensagem a qualquer hora. Se eu estiver disponível, respondo na hora.</p>
+              <div className="btn-row">
+                <a
+                  className="btn-flame"
+                  href={WA_DIAGNOSTICO}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Pedir diagnóstico rápido
+                </a>
+              </div>
             </div>
           </section>
           <section className="panel panel-dark">
@@ -67,26 +70,29 @@ function ContatoPage() {
               <form className="form" onSubmit={enviar}>
                 <label>
                   Seu nome
-                  <input value={nome} onChange={(event) => setNome(event.target.value)} autoComplete="name" placeholder="Ex.: Marina" />
+                  <input
+                    value={nome}
+                    onChange={(event) => setNome(event.target.value)}
+                    autoComplete="name"
+                    placeholder="Ex.: Marina"
+                  />
                 </label>
                 <label>
-                  Nome do restaurante
-                  <input value={restaurante} onChange={(event) => setRestaurante(event.target.value)} placeholder="Ex.: Cantina Bella Massa" />
+                  Nome do negócio
+                  <input
+                    value={negocio}
+                    onChange={(event) => setNegocio(event.target.value)}
+                    placeholder="Ex.: Studio Marina"
+                  />
                 </label>
                 <label>
-                  Cidade
-                  <input value={cidade} onChange={(event) => setCidade(event.target.value)} autoComplete="address-level2" placeholder="Ex.: São Paulo" />
-                </label>
-                <label>
-                  Plano
-                  <select value={escolha} onChange={(event) => setEscolha(event.target.value)}>
-                    {PLANS.map((plan) => (
-                      <option key={plan.id} value={plan.id}>
-                        {plan.name} — {plan.price}
-                      </option>
-                    ))}
-                    <option value="indefinido">Ainda não sei</option>
-                  </select>
+                  Cidade (opcional)
+                  <input
+                    value={cidade}
+                    onChange={(event) => setCidade(event.target.value)}
+                    autoComplete="address-level2"
+                    placeholder="Ex.: São Paulo"
+                  />
                 </label>
                 {erro ? (
                   <p className="error" role="alert">

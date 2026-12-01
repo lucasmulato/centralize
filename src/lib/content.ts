@@ -222,75 +222,40 @@ export const GALLERY = [
   },
 ];
 
-export const PLANS = [
-  {
-    id: "essencial",
-    name: "Essencial",
-    price: "R$ 197",
-    note: "pagamento único",
-    hot: false,
-    tone: "dark" as const,
-    items: ["Cardápio em uma página", "QR code pronto para imprimir", "Até 40 itens"],
-    cta: "Quero o Essencial",
-  },
-  {
-    id: "completo",
-    name: "Completo",
-    price: "R$ 297",
-    note: "+ R$ 29/mês",
-    hot: true,
-    tone: "hot" as const,
-    items: [
-      "Tudo do Essencial",
-      "Seções: comidas, bebidas, sobremesas e catering",
-      "Botão de pedido no WhatsApp",
-      "Domínio próprio",
-      "Atualizações de preço sem limite",
-    ],
-    cta: "Quero o Completo",
-  },
-  {
-    id: "rede",
-    name: "Rede",
-    price: "Sob consulta",
-    note: "várias unidades",
-    hot: false,
-    tone: "ash" as const,
-    items: ["Várias unidades", "Um cardápio por filial", "Identidade visual da marca"],
-    cta: "Pedir orçamento",
-  },
-];
-
 export const FAQS = [
   {
-    q: "Preciso ter um site ou domínio?",
-    a: "Não. Eu publico o cardápio e, no plano Completo, também registro um endereço próprio para o seu restaurante.",
+    q: "Preciso saber montar site?",
+    a: "Não. Eu monto e publico a página por você. Você só precisa me enviar o que vende e como quer que o cliente fale com você.",
   },
   {
-    q: "Como eu atualizo preços e pratos?",
-    a: "Você me manda a mudança por WhatsApp e eu atualizo o site. O QR code continua o mesmo, então nada precisa ser reimpresso.",
+    q: "Funciona para qualquer tipo de negócio?",
+    a: "Sim. A página serve para MEIs, comércios, salões, oficinas e serviços locais. O que muda é o conteúdo, não a simplicidade.",
   },
   {
     q: "O cliente precisa baixar algum app?",
-    a: "Não. O cardápio abre no navegador do celular assim que a câmera lê o QR code.",
+    a: "Não. A página abre no navegador do celular pelo link que você compartilhar no Instagram, no Google ou no WhatsApp.",
   },
   {
-    q: "Dá para receber pedidos?",
-    a: "Sim. O botão de pedido abre uma conversa no WhatsApp do restaurante com o prato escolhido.",
+    q: "Como eu recebo os pedidos e perguntas?",
+    a: "Direto no seu WhatsApp. O cliente toca no botão e a conversa abre pronta, sem formulário longo e sem perder o contato.",
+  },
+  {
+    q: "Tem mensalidade ou tabela de planos?",
+    a: "Não há tabelas confusas. Você começa com a página pronta e, se quiser, combina um apoio contínuo para gerar e converter novos contatos.",
   },
 ];
 
 export const STEPS = [
   {
-    title: "Você me envia o cardápio",
-    text: "Pode ser foto, PDF ou até uma mensagem de WhatsApp com os pratos e preços.",
+    title: "Você me envia o que vende",
+    text: "Pode ser foto, lista de preços ou uma mensagem no WhatsApp. Eu entendo o que seu negócio precisa.",
   },
   {
-    title: "Eu monto o site",
-    text: "Com o nome, as cores e as seções do seu restaurante: comidas, bebidas, sobremesas e o que mais você vender.",
+    title: "Eu monto e publico sua página",
+    text: "Cardápio ou catálogo, contatos e botão de WhatsApp, prontos para compartilhar no celular.",
   },
   {
-    title: "Você recebe o QR code",
-    text: "Imprima e coloque nas mesas, no balcão e na vitrine. Quando o preço mudar, é só me avisar.",
+    title: "Você compartilha e vende",
+    text: "Coloque o link no Instagram, no Google e no WhatsApp. Quem chegar, fala com você na hora.",
   },
 ];

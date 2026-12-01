@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { FAQS, PLANS, STEPS } from "@/lib/content";
+import { createFileRoute } from "@tanstack/react-router";
+import { FAQS, STEPS, WA_HERO, WA_OFERTA } from "@/lib/content";
 
 export const Route = createFileRoute("/como")({
   component: ComoPage,
@@ -13,18 +13,22 @@ function ComoPage() {
           <section className="panel panel-dark">
             <div className="pad">
               <h1 className="stack-title">
-                Quem<span>somos</span>
+                Como<span>funciona</span>
               </h1>
-              <img src="/img/scene-table.jpg" alt="Mesa de restaurante pronta para o cardápio digital" />
-              <h2 className="section-label" style={{ marginTop: 16 }}>
-                Um cardápio que o cliente abre com a câmera
-              </h2>
               <p className="muted">
-                O CARDAPIFY é o site de cardápio do seu restaurante. O cliente aponta o celular, escolhe e pede. Você para de reimprimir papel toda vez que o preço muda.
+                Você me envia o que vende, eu monto a página e você começa a receber clientes no
+                WhatsApp. Sem planos confusos e sem configuração difícil.
               </p>
-              <Link className="btn-flame" to="/contato">
-                Quero começar
-              </Link>
+              <div className="btn-row">
+                <a
+                  className="btn-flame"
+                  href={WA_OFERTA}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Quero montar meu Centralize
+                </a>
+              </div>
             </div>
           </section>
 
@@ -67,47 +71,36 @@ function ComoPage() {
           <section className="panel panel-paper">
             <div className="pad">
               <h2 className="stack-title ink">
-                Para quem<span>serve</span>
+                Feito para<span>seu negócio</span>
               </h2>
-              <h3 className="section-label">Para o cliente</h3>
-              <p>Abre pela câmera, vê preço na hora e não baixa aplicativo.</p>
-              <h3 className="section-label">Para o dono</h3>
-              <p>Muda prato e preço sem reimprimir e tira do ar o que acabou.</p>
-              <h3 className="section-label">Para a equipe</h3>
-              <p>Menos higienização de cardápio e o pedido chega organizado.</p>
+              <h3 className="section-label">MEIs e autônomos</h3>
+              <p>Um link profissional para apresentar o que você faz e falar no WhatsApp.</p>
+              <h3 className="section-label">Comércios locais</h3>
+              <p>Catálogo, preços e contato organizados para quem chega pelo celular.</p>
+              <h3 className="section-label">Serviços e salões</h3>
+              <p>Agenda, serviços e dúvidas resolvidas direto na conversa.</p>
+            </div>
+          </section>
+
+          <section className="panel panel-dark">
+            <div className="pad">
+              <h2 className="stack-title">
+                Quer<span>começar?</span>
+              </h2>
+              <p className="muted">Me mande uma mensagem e eu te digo como montar sua página.</p>
+              <div className="btn-row">
+                <a
+                  className="btn-flame"
+                  href={WA_HERO}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Falar no WhatsApp
+                </a>
+              </div>
             </div>
           </section>
         </aside>
-      </div>
-
-      <div className="wrap" id="planos">
-        <section className="panel panel-dark">
-          <div className="pad">
-            <h2 className="stack-title">
-              Nossos<span>planos</span>
-            </h2>
-            <p className="muted">Valores de exemplo. Ajuste conforme o tamanho do seu restaurante.</p>
-            <div className="plan-grid">
-              {PLANS.map((plan) => (
-                <article key={plan.id} className={plan.tone === "hot" ? "plan plan-hot" : plan.tone === "ash" ? "plan plan-ash" : "plan plan-dark"}>
-                  <h3>{plan.name}</h3>
-                  <p className="figure">
-                    {plan.price}
-                    <small>{plan.note}</small>
-                  </p>
-                  <ul>
-                    {plan.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  <Link className="btn-flame" to="/contato" search={{ plano: plan.id }}>
-                    {plan.cta}
-                  </Link>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
       </div>
     </main>
   );
