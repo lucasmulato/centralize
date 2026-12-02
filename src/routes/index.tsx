@@ -159,6 +159,16 @@ function Home() {
               apoio contínuo para gerar e converter novos contatos. Nada de tabelas de planos, nada de
               configuração difícil.
             </p>
+            <div className="cfy-offer__price">
+              <span className="cfy-offer__price-label">
+                Implantação Express a partir de{" "}
+              </span>
+              <strong className="cfy-offer__price-value">R$ 97</strong>{" "}
+              <span className="cfy-offer__price-note">
+                Página pronta para o seu negócio. Apoio contínuo de captação e crescimento é combinado
+                direto no WhatsApp.
+              </span>
+            </div>
           </div>
 
           <div className="cfy-offer__grid">

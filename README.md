@@ -19,7 +19,7 @@ Todos os botões de contato abrem o WhatsApp com uma mensagem pré-preenchida. A
 | CTA | Mensagem |
 | --- | --- |
 | Hero — `Quero mais clientes no WhatsApp` | Apresentação do Centralize e interesse em organizar a presença digital |
-| Oferta — `Quero montar meu Centralize` | Interesse em montar a página do negócio |
+| Oferta — `Quero montar meu Centralize` | Interesse em montar a página com a Implantação Express (a partir de R$ 97) |
 | Oferta — `Pedir diagnóstico rápido` | Pedido de diagnóstico de vendas e captação de clientes |
 | Botão flutuante e header | Atalho permanente para o WhatsApp |
 

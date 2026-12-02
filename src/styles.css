@@ -553,6 +553,43 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   margin-bottom: 0;
 }
 
+.cfy-offer__price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 1.75rem;
+  padding: 1.25rem 2rem;
+  background: #fff;
+  border: 1px solid rgba(15, 81, 50, 0.25);
+  border-radius: var(--cfy-radius-lg);
+  box-shadow: var(--cfy-shadow-sm);
+}
+
+.cfy-offer__price-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cfy-emerald);
+}
+
+.cfy-offer__price-value {
+  font-size: clamp(2.4rem, 6vw, 3.25rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--cfy-ink);
+}
+
+.cfy-offer__price-note {
+  max-width: 46ch;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--cfy-ink-muted);
+}
+
 .cfy-offer__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1324,6 +1361,8 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 
   .cfy-offer__actions { flex-direction: column; align-items: stretch; }
   .cfy-offer__actions .cfy-btn { justify-content: center; }
+
+  .cfy-offer__price { padding: 1.1rem 1.25rem; }
 }
 
 @media (min-width: 900px) {
