@@ -74,8 +74,6 @@ src/
 │   ├── index.tsx         # Landing principal (hero, oferta, como funciona, CTA)
 │   ├── como.tsx          # Como funciona + dúvidas
 │   ├── contato.tsx       # Formulário que abre o WhatsApp
-│   ├── cardapio.tsx      # Demo de cardápio (legado)
-│   ├── galeria.tsx       # Galeria ilustrativa (legado)
 │   └── menu.$tenantSlug.tsx # Vitrine de menu + carrinho → WhatsApp
 └── styles.css            # Tokens --cfy-* e componentes .cfy-*
 server/                    # Middlewares de API e OG
@@ -87,7 +85,6 @@ scripts/                   # Build, migrações, preview e validações
 - `/` — landing comercial: hero, prova social, **Implantação Express**, como funciona e CTA final.
 - `/como` — três passos e dúvidas frequentes.
 - `/contato` — formulário simples que monta a mensagem no WhatsApp.
-- `/cardapio` e `/galeria` — páginas de demonstração legadas, fora da navegação principal.
 - `/menu/:tenantSlug` — vitrine de cardápio com carrinho e pedido finalizado no WhatsApp.
 
 ## Design system
