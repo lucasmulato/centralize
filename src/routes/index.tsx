@@ -82,7 +82,7 @@ function Home() {
         <div className="cfy-wrap cfy-hero__inner">
           <div className="cfy-hero__copy">
             <span className="cfy-badge inline-flex items-center gap-1.5">
-              <Sparkles size={12} className="text-[#0F5132]" />
+              <Sparkles size={12} className="text-[var(--cfy-emerald)]" />
               Feito para MEIs e pequenos negócios
             </span>
             <h1 id="hero-heading" className="cfy-hero__heading">
@@ -111,15 +111,15 @@ function Home() {
                 Como começar <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
-            <div className="cfy-hero__proof flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 pt-2">
+            <div className="cfy-hero__proof flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--cfy-ink-subtle)] pt-2">
               <span className="inline-flex items-center gap-1">
-                <CheckCircle2 size={13} className="text-[#0F5132]" /> Sem planos confusos
+                <CheckCircle2 size={13} className="text-[var(--cfy-emerald)]" /> Sem planos confusos
               </span>
               <span className="inline-flex items-center gap-1">
-                <CheckCircle2 size={13} className="text-[#0F5132]" /> Pronto para o celular
+                <CheckCircle2 size={13} className="text-[var(--cfy-emerald)]" /> Pronto para o celular
               </span>
               <span className="inline-flex items-center gap-1">
-                <CheckCircle2 size={13} className="text-[#0F5132]" /> Fale direto no WhatsApp
+                <CheckCircle2 size={13} className="text-[var(--cfy-emerald)]" /> Fale direto no WhatsApp
               </span>
             </div>
           </div>

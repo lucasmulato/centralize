@@ -14,7 +14,12 @@
   --cfy-ink-subtle: #888;
   --cfy-emerald: #0f5132;
   --cfy-emerald-mid: #198754;
+  --cfy-emerald-solid: #0f5132;
+  --cfy-on-emerald: #fff;
   --cfy-emerald-light: #d1fae5;
+  --cfy-surface: #fff;
+  --cfy-invert-bg: #111113;
+  --cfy-invert-fg: #fff;
   --cfy-border: #e5e5e7;
   --cfy-border-strong: #c8c8cc;
   --cfy-radius: 8px;
@@ -26,10 +31,31 @@
   --cfy-font: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+/* ── DARK THEME ──────────────────────────────────────────── */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cfy-bg: #0b0b0d;
+  --cfy-bg-alt: #121215;
+  --cfy-ink: #f4f4f6;
+  --cfy-ink-muted: #a1a1aa;
+  --cfy-ink-subtle: #71717a;
+  --cfy-emerald: #34d399;
+  --cfy-emerald-mid: #10b981;
+  --cfy-emerald-solid: #10b981;
+  --cfy-on-emerald: #052e1b;
+  --cfy-emerald-light: rgba(16, 185, 129, 0.14);
+  --cfy-surface: #16161a;
+  --cfy-invert-bg: #1f1f23;
+  --cfy-invert-fg: #f4f4f6;
+  --cfy-border: #27272a;
+  --cfy-border-strong: #3f3f46;
+}
+
 /* ── RESET & BASE ────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
@@ -44,6 +70,7 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 img { max-width: 100%; display: block; }
@@ -103,7 +130,7 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   text-transform: uppercase;
   padding: 0.3rem 0.75rem;
   border-radius: 999px;
-  border: 1px solid rgba(15,81,50,.25);
+  border: 1px solid color-mix(in srgb, var(--cfy-emerald) 30%, transparent);
   margin-bottom: 1.25rem;
 }
 
@@ -125,16 +152,16 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 
 .cfy-btn:active { transform: translateY(1px); }
 
-/* Primary — solid black */
+/* Primary — solid high-contrast */
 .cfy-btn--primary {
-  background: var(--cfy-ink);
-  color: #fff;
-  border-color: var(--cfy-ink);
+  background: var(--cfy-invert-bg);
+  color: var(--cfy-invert-fg);
+  border-color: var(--cfy-invert-bg);
 }
 .cfy-btn--primary:hover {
-  background: #2a2a2e;
-  border-color: #2a2a2e;
-  box-shadow: 0 4px 14px rgba(17,17,19,.2);
+  background: color-mix(in srgb, var(--cfy-invert-bg) 85%, var(--cfy-invert-fg));
+  border-color: color-mix(in srgb, var(--cfy-invert-bg) 85%, var(--cfy-invert-fg));
+  box-shadow: 0 4px 14px rgba(0,0,0,.2);
 }
 
 /* Ghost — bordered */
@@ -150,13 +177,13 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 
 /* Emerald — for order actions */
 .cfy-btn--emerald {
-  background: var(--cfy-emerald);
-  color: #fff;
-  border-color: var(--cfy-emerald);
+  background: var(--cfy-emerald-solid);
+  color: var(--cfy-on-emerald);
+  border-color: var(--cfy-emerald-solid);
 }
 .cfy-btn--emerald:hover {
-  background: #0a3d25;
-  border-color: #0a3d25;
+  background: color-mix(in srgb, var(--cfy-emerald-solid) 85%, var(--cfy-on-emerald));
+  border-color: color-mix(in srgb, var(--cfy-emerald-solid) 85%, var(--cfy-on-emerald));
 }
 
 /* Sizes */
@@ -170,7 +197,7 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(251,251,253,0.9);
+  background: color-mix(in srgb, var(--cfy-bg) 90%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--cfy-border);
@@ -245,6 +272,28 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   border-radius: var(--cfy-radius);
   background: transparent;
   color: var(--cfy-ink);
+}
+
+/* ── THEME TOGGLE ────────────────────────────────────────── */
+.cfy-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid var(--cfy-border-strong);
+  border-radius: var(--cfy-radius);
+  background: var(--cfy-surface);
+  color: var(--cfy-ink);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.cfy-theme-toggle:hover {
+  background: var(--cfy-bg-alt);
+  border-color: var(--cfy-ink);
+  color: var(--cfy-emerald);
 }
 
 .cfy-mobile-nav {
@@ -335,8 +384,8 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 
 /* ── PROOF BAR ───────────────────────────────────────────── */
 .cfy-proof-bar {
-  background: var(--cfy-ink);
-  color: rgba(255,255,255,0.85);
+  background: var(--cfy-invert-bg);
+  color: color-mix(in srgb, var(--cfy-invert-fg) 85%, transparent);
   padding: 0.85rem 0;
   font-size: 0.82rem;
   font-weight: 600;
@@ -380,7 +429,7 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   padding: 1.75rem;
   border: 1px solid var(--cfy-border);
   border-radius: var(--cfy-radius-lg);
-  background: #fff;
+  background: var(--cfy-surface);
   box-shadow: var(--cfy-shadow-sm);
 }
 
@@ -388,8 +437,8 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   flex-shrink: 0;
   width: 44px;
   height: 44px;
-  background: var(--cfy-ink);
-  color: #fff;
+  background: var(--cfy-invert-bg);
+  color: var(--cfy-invert-fg);
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -417,8 +466,8 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 /* ── FINAL CTA SECTION ───────────────────────────────────── */
 .cfy-cta-section {
   padding: 6rem 0;
-  background: var(--cfy-ink);
-  color: #fff;
+  background: var(--cfy-invert-bg);
+  color: var(--cfy-invert-fg);
 }
 
 .cfy-cta-section__inner {
@@ -434,15 +483,15 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
-  color: #fff;
+  color: var(--cfy-invert-fg);
   max-width: 22ch;
   margin: 0;
 }
 
 .cfy-cta-section .cfy-btn--primary {
-  background: #fff;
-  color: var(--cfy-ink);
-  border-color: #fff;
+  background: var(--cfy-invert-fg);
+  color: var(--cfy-invert-bg);
+  border-color: var(--cfy-invert-fg);
 }
 .cfy-cta-section .cfy-btn--primary:hover {
   background: var(--cfy-bg-alt);
@@ -451,7 +500,7 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 
 .cfy-cta-section__note {
   font-size: 0.85rem;
-  color: rgba(255,255,255,.55);
+  color: color-mix(in srgb, var(--cfy-invert-fg) 60%, transparent);
   margin: 0;
 }
 
@@ -520,8 +569,8 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   z-index: 40;
   width: 44px;
   height: 44px;
-  background: var(--cfy-ink);
-  color: #fff;
+  background: var(--cfy-invert-bg);
+  color: var(--cfy-invert-fg);
   border: none;
   border-radius: 50%;
   display: flex;
@@ -532,7 +581,7 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 }
 
 .cfy-to-top:hover {
-  background: #2a2a2e;
+  background: color-mix(in srgb, var(--cfy-invert-bg) 85%, var(--cfy-invert-fg));
   transform: translateY(-2px);
 }
 
@@ -560,8 +609,8 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   gap: 0.25rem;
   margin-top: 1.75rem;
   padding: 1.25rem 2rem;
-  background: #fff;
-  border: 1px solid rgba(15, 81, 50, 0.25);
+  background: var(--cfy-surface);
+  border: 1px solid color-mix(in srgb, var(--cfy-emerald) 25%, transparent);
   border-radius: var(--cfy-radius-lg);
   box-shadow: var(--cfy-shadow-sm);
 }
@@ -601,7 +650,7 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   flex-direction: column;
   gap: 0.9rem;
   padding: 2rem;
-  background: #fff;
+  background: var(--cfy-surface);
   border: 1px solid var(--cfy-border);
   border-radius: var(--cfy-radius-lg);
   box-shadow: var(--cfy-shadow-sm);
@@ -653,8 +702,8 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: var(--cfy-emerald-mid);
-  color: #fff;
+  background: var(--cfy-emerald-solid);
+  color: var(--cfy-on-emerald);
   box-shadow: var(--cfy-shadow-lg);
   transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
@@ -1057,10 +1106,10 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   justify-content: center;
   min-height: 44px;
   padding: 0 16px;
-  border: 2px solid var(--cfy-ink);
+  border: 2px solid var(--cfy-invert-bg);
   border-radius: 4px;
-  background: var(--cfy-ink);
-  color: #fff;
+  background: var(--cfy-invert-bg);
+  color: var(--cfy-invert-fg);
   font-family: var(--cfy-font);
   font-weight: 700;
   font-size: 0.95rem;
@@ -1070,8 +1119,8 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 }
 
 .btn-flame:hover {
-  background: #fff;
-  color: var(--cfy-ink);
+  background: var(--cfy-invert-fg);
+  color: var(--cfy-invert-bg);
 }
 
 .btn-row {
@@ -1090,13 +1139,15 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 
 .panel .pad { padding: 0 26px; }
 
-.panel-dark  { background: rgba(17,17,19,0.88); color: #fff; }
-.panel-ash   { background: rgba(82,82,80,0.88); color: #fff; }
-.panel-ember { background: #198754; color: #fff; }
-.panel-paper { background: #fff; color: var(--cfy-ink); }
+.panel-dark  { background: var(--cfy-invert-bg); color: var(--cfy-invert-fg); }
+.panel-ash   { background: color-mix(in srgb, var(--cfy-invert-bg) 85%, var(--cfy-border-strong)); color: var(--cfy-invert-fg); }
+.panel-ember { background: var(--cfy-emerald-solid); color: var(--cfy-on-emerald); }
+.panel-paper { background: var(--cfy-surface); color: var(--cfy-ink); }
 
 .muted { color: var(--cfy-ink-muted); }
-.panel-dark .muted, .panel-ash .muted, .panel-ember .muted { color: rgba(255,255,255,.7); }
+.panel-dark .muted, .panel-ash .muted, .panel-ember .muted {
+  color: color-mix(in srgb, var(--cfy-invert-fg) 70%, transparent);
+}
 
 .rule {
   height: 2px;
@@ -1292,13 +1343,13 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   border-radius: 16px;
   overflow: hidden;
   font-size: 0.85rem;
-  background: #fff;
+  background: var(--cfy-surface);
 }
 
 .phone header {
   padding: 0.75rem 1rem;
-  background: var(--cfy-ink);
-  color: #fff;
+  background: var(--cfy-invert-bg);
+  color: var(--cfy-invert-fg);
   display: flex;
   flex-direction: column;
   gap: 2px;

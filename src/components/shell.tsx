@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronUp, Menu, X, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { WA_HERO } from "@/lib/content";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -44,6 +45,9 @@ export function SiteHeader() {
             Comece agora <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </nav>
+
+        {/* Theme toggle */}
+        <ThemeToggle />
 
         {/* Mobile toggle */}
         <button

@@ -97,6 +97,8 @@ Os tokens vivem em `src/styles.css` (`:root`):
 
 Componentes reutilizáveis usam o prefixo `cfy-`: `.cfy-btn`, `.cfy-badge`, `.cfy-hero`, `.cfy-section`, `.cfy-offer`, `.cfy-wa-float`. Prefira esses tokens e classes ao adicionar UI nova.
 
+**Tema:** o botão no header alterna light/dark (`localStorage: centralize-theme`). Sem escolha prévia, o site segue `prefers-color-scheme`. O tema escuro é aplicado por `html[data-theme="dark"]`, que sobrescreve os tokens acima.
+
 ## Configuração
 
 - `DATABASE_URL` — quando definida, usa Neon; sem ela, o app funciona com PGlite local (o `db:migrate` é ignorado quando não há URL).
